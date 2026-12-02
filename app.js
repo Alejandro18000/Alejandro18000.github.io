@@ -15,7 +15,7 @@ const I18N = {
     kpi_3: "Tiempos de respuesta SOLPED en SAP MM (Softys)",
     kpi_4: "Solicitudes de patentes gestionadas (SIC)",
     sec_profile: "Perfil Profesional",
-    profile_body: "Administrador de Empresas de la Escuela Colombiana de Ingeniería Julio Garavito con <strong>Máster en Administración de Negocios Digitales</strong> por la Universitat de Barcelona (60 ECTS) y certificación en <strong>Inteligencia de Negocios con Inteligencia Artificial</strong> (UNICIENCIA &amp; CPAE). Experiencia internacional y regional combinando <strong>Business Intelligence y Control Presupuestario</strong> (Power BI, DAX, SQL, Python), <strong>Compras y Abastecimiento</strong> (SAP MM, SAP Ariba SLP, Excel/VBA), gestión normativa de procesos y <strong>Analítica Digital</strong> (GA4, DataLayer, Microsoft Clarity, CRO). Enfoque analítico, comunicación ejecutiva e inglés intermedio (B2).",
+    profile_body: "Especialista en <strong>Business Operations (BizOps), Business Intelligence y Optimización de Procesos Empresariales</strong>; Administrador de Empresas (ECI) con <strong>Máster en Administración de Negocios Digitales</strong> por la Universitat de Barcelona (UB). Combino modelado analítico avanzado en <strong>Power BI (DAX), SQL y Python</strong> con experiencia real en control presupuestario y análisis económico en el sector público europeo (<strong>AMB Barcelona</strong>) y gestión regional de compras bajo <strong>SAP ERP (MM) y SAP Ariba SLP</strong> en multinacionales industriales (<strong>Softys</strong>). Complemento mi rigor analítico con auditoría técnica de patentes e innovación industrial (<strong>SIC</strong>) y despliegue de productos digitales con telemetría avanzada (<strong>Google Analytics 4 DataLayer, Microsoft Clarity e IA aplicada</strong>). Inglés intermedio (B2).",
     sec_education: "Educación y Certificaciones",
     edu_ub_title: "Máster en Administración de Negocios Digitales (e-business & e-commerce)",
     edu_ub_desc: "60 créditos ECTS · Enfoque en transformación digital, e-commerce, analítica web (GA4/CRO) y dirección de proyectos digitales.",
@@ -83,7 +83,7 @@ const I18N = {
     kpi_3: "Faster SAP MM purchase requisition handling (Softys)",
     kpi_4: "Patent applications managed & tracked (SIC)",
     sec_profile: "Professional Profile",
-    profile_body: "Business Administration graduate (Escuela Colombiana de Ingeniería Julio Garavito) with a <strong>Master in Digital Business Administration</strong> from Universitat de Barcelona (60 ECTS) and a certification in <strong>Business Intelligence with AI</strong> (UNICIENCIA &amp; CPAE). International and regional experience combining <strong>Business Intelligence &amp; Budget Controlling</strong> (Power BI, DAX, SQL, Python), <strong>Procurement &amp; Supply Chain</strong> (SAP MM, SAP Ariba SLP, Excel/VBA), regulatory process management, and <strong>Digital Analytics</strong> (GA4, DataLayer, Microsoft Clarity, CRO). Analytical mindset, executive communication, and Intermediate English (B2).",
+    profile_body: "Specialist in <strong>Business Operations (BizOps), Business Intelligence, and Process Optimization</strong>; Business Administration graduate (ECI) with a <strong>Master in Digital Business Administration</strong> from Universitat de Barcelona (UB). I combine analytical modeling in <strong>Power BI (DAX), SQL, and Python</strong> with hands-on experience in budget controlling and economic analysis in the European public sector (<strong>AMB Barcelona</strong>) and regional procurement using <strong>SAP ERP (MM) and SAP Ariba SLP</strong> at industrial multinationals (<strong>Softys</strong>). Complemented by technical patent auditing (<strong>SIC</strong>) and digital product deployment with advanced telemetry (<strong>Google Analytics 4 DataLayer, Microsoft Clarity, and applied AI</strong>). Intermediate English (B2).",
     sec_education: "Education & Certifications",
     edu_ub_title: "Master in Digital Business Administration (e-business & e-commerce)",
     edu_ub_desc: "60 ECTS credits · Focus on digital transformation, e-commerce, web analytics (GA4/CRO), and digital project management.",
@@ -208,12 +208,14 @@ const REGION_CONFIG = {
     es: {
       location: "Cajicá / Bogotá, Colombia",
       badge: "Disponible · Remoto / Híbrido Bogotá & Sabana Norte",
-      footerSub: "Disponible para roles remotos o híbridos en Bogotá y Sabana Norte."
+      footerSub: "Disponible para roles remotos o híbridos en Bogotá y Sabana Norte.",
+      profileBody: "Especialista en <strong>Business Operations (BizOps), Business Intelligence y Optimización de Procesos Empresariales</strong>; Administrador de Empresas (ECI) con <strong>Máster en Administración de Negocios Digitales</strong> por la Universitat de Barcelona (UB). Combino modelado analítico avanzado en <strong>Power BI (DAX), SQL y Python</strong> con experiencia real en control presupuestario y análisis económico en el sector público europeo (<strong>AMB Barcelona</strong>) y gestión regional de compras bajo <strong>SAP ERP (MM) y SAP Ariba SLP</strong> en multinacionales industriales (<strong>Softys</strong>). Complemento mi rigor analítico con auditoría técnica de patentes e innovación industrial (<strong>SIC</strong>) y despliegue de productos digitales con telemetría avanzada (<strong>Google Analytics 4 DataLayer, Microsoft Clarity e IA aplicada</strong>). Inglés intermedio (B2)."
     },
     en: {
       location: "Cajicá / Bogotá, Colombia",
       badge: "Open to Work · Remote / Hybrid Bogotá & Colombia",
-      footerSub: "Available for remote or hybrid roles in Bogotá, Sabana Norte, and across Colombia."
+      footerSub: "Available for remote or hybrid roles in Bogotá, Sabana Norte, and across Colombia.",
+      profileBody: "Specialist in <strong>Business Operations (BizOps), Business Intelligence, and Process Optimization</strong>; Business Administration graduate (ECI) with a <strong>Master in Digital Business Administration</strong> from Universitat de Barcelona (UB). I combine analytical modeling in <strong>Power BI (DAX), SQL, and Python</strong> with hands-on experience in budget controlling and economic analysis in the European public sector (<strong>AMB Barcelona</strong>) and regional procurement using <strong>SAP ERP (MM) and SAP Ariba SLP</strong> at industrial multinationals (<strong>Softys</strong>). Complemented by technical patent auditing (<strong>SIC</strong>) and digital product deployment with advanced telemetry (<strong>Google Analytics 4 DataLayer, Microsoft Clarity, and applied AI</strong>). Intermediate English (B2)."
     }
   },
   es: {
@@ -223,12 +225,14 @@ const REGION_CONFIG = {
     es: {
       location: "Barcelona, España",
       badge: "Disponible · Barcelona, Madrid o Teletrabajo",
-      footerSub: "Disponible para roles presenciales, híbridos o teletrabajo en Barcelona, Madrid y Europa."
+      footerSub: "Disponible para roles presenciales, híbridos o teletrabajo en Barcelona, Madrid y Europa.",
+      profileBody: "Especialista en <strong>Business Operations (BizOps), Controlling Presupuestario y Analítica de Negocio</strong>; Graduado en ADE con <strong>Máster en Administración de Negocios Digitales</strong> por la <strong>Universitat de Barcelona (UB)</strong>. Experiencia contrastada en el sector público de Cataluña (<strong>Àrea Metropolitana de Barcelona – AMB</strong>) desarrollando modelos de Business Intelligence en <strong>Power BI (DAX)</strong>, análisis económico de proyectos inmobiliarios y auditoría de subvenciones, así como en compras regionales (Procurement) bajo <strong>SAP MM y SAP Ariba SLP</strong> en multinacionales industriales (<strong>Softys</strong>). Complemento con auditoría técnica de patentes (<strong>SIC</strong>) y despliegue de producto digital con <strong>GA4 DataLayer, Microsoft Clarity e IA aplicada</strong>. Inglés intermedio (B2)."
     },
     en: {
       location: "Barcelona, Spain",
       badge: "Open to Work · Barcelona, Madrid or Remote EU",
-      footerSub: "Available for on-site, hybrid, or remote roles in Barcelona, Madrid, and Europe."
+      footerSub: "Available for on-site, hybrid, or remote roles in Barcelona, Madrid, and Europe.",
+      profileBody: "Specialist in <strong>Business Operations (BizOps), Budget Controlling, and Business Analytics</strong>; Business Administration graduate with a <strong>Master in Digital Business Administration</strong> from <strong>Universitat de Barcelona (UB)</strong>. Proven experience in the Catalan public sector (<strong>Àrea Metropolitana de Barcelona – AMB</strong>) building Business Intelligence models in <strong>Power BI (DAX)</strong>, real-estate economic analysis, and public grant auditing, alongside regional procurement in <strong>SAP MM &amp; SAP Ariba SLP</strong> at industrial multinationals (<strong>Softys</strong>). Complemented by patent auditing (<strong>SIC</strong>) and digital product deployment with <strong>GA4 DataLayer, Microsoft Clarity, and applied AI</strong>. Intermediate English (B2)."
     }
   }
 };
@@ -259,6 +263,8 @@ function applyRegion(region, lang) {
   if (badgeEl) badgeEl.textContent = copy.badge;
   const footEl = document.querySelector('[data-i18n="footer_sub"]');
   if (footEl) footEl.textContent = copy.footerSub;
+  const profEl = document.querySelector('[data-i18n="profile_body"]');
+  if (profEl && copy.profileBody) profEl.innerHTML = copy.profileBody;
   ["navCvLink", "heroCvLink", "mobCvLink"].forEach(id => {
     const link = document.getElementById(id);
     if (link) {
