@@ -5,337 +5,407 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sergio Alejandro Ospina Rocha — BI &amp; Datos | Compras SAP | Negocios Digitales</title>
   <meta name="description" content="Administrador de Empresas (ECI) con Máster en Administración de Negocios Digitales (Universitat de Barcelona). Experiencia en Business Intelligence (Power BI/DAX), Compras SAP MM/Ariba, Controlling y Analítica Digital.">
-  <meta property="og:title" content="Sergio Alejandro Ospina Rocha — Hoja de Vida y Portafolio 2026">
+  <meta property="og:title" content="Sergio Alejandro Ospina Rocha — Portafolio &amp; CV 2026">
   <meta property="og:description" content="Business Intelligence (Power BI/DAX) · Compras SAP MM/Ariba · Máster en Administración de Negocios Digitales (UB).">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-  <!-- Apple HIG Layer 2: Floating Liquid Glass Navigation -->
+  <!-- Optical Layer 0: Architectural Ambient Light Field (gives Liquid Glass real light & color to refract) -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-sapphire"></div>
+    <div class="ambient-orb orb-glacial"></div>
+    <div class="ambient-orb orb-champagne"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <!-- Hidden Inline SVG Filter for subtle Chromium optical Liquid Glass edge refraction -->
+  <svg class="svg-optics" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="liquid-glass-refract" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="2" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+        <feGaussianBlur in="displaced" stdDeviation="0.35"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Floating Apple Liquid Glass Navigation -->
   <header class="glass-nav-wrap" role="banner">
-    <nav class="glass-nav" aria-label="Navegación principal">
+    <nav class="glass-nav liquid-glass" aria-label="Navegación principal">
       <a href="#top" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-mark" aria-hidden="true">SO</span>
         <span class="brand-name">Sergio Ospina</span>
       </a>
 
       <ul class="nav-links">
         <li><a href="#perfil" data-i18n="nav_profile">Perfil</a></li>
-        <li><a href="#educacion" data-i18n="nav_education">Educación</a></li>
         <li><a href="#experiencia" data-i18n="nav_experience">Experiencia</a></li>
         <li><a href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
+        <li><a href="#educacion" data-i18n="nav_education">Educación</a></li>
         <li><a href="#habilidades" data-i18n="nav_skills">Habilidades</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button id="langToggle" class="glass-pill" type="button" aria-label="Cambiar idioma">EN</button>
-        <button id="themeToggle" class="glass-pill icon-btn" type="button" aria-label="Cambiar tema">◐</button>
-        <button id="openCvModalBtn" class="btn-primary btn-sm" type="button" data-i18n="nav_cv">Descargar CV</button>
+        <button id="langToggle" class="glass-control" type="button" aria-label="Cambiar idioma">EN</button>
+        <button id="themeToggle" class="glass-control icon-btn" type="button" aria-label="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="openCvModalBtn" class="btn-solid btn-sm" type="button" data-i18n="nav_cv">Descargar CV</button>
       </div>
     </nav>
   </header>
 
-  <!-- Main Content Layer (Microsoft Fluent Mica — Solid, High Contrast >= 4.5:1) -->
-  <main id="top" class="container">
-    <!-- Hero / Clean UB Master Executive Header -->
-    <section class="hero card-surface">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <div class="status-chip">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span data-i18n="hero_badge">Disponible · Remoto / Híbrido Colombia &amp; Barcelona</span>
-          </div>
-          <h1>Sergio Alejandro Ospina Rocha</h1>
-          <p class="hero-headline" data-i18n="hero_headline">
-            Business Intelligence &amp; Datos · Compras SAP MM/Ariba · Máster en Administración de Negocios Digitales
-          </p>
-          <p class="hero-meta">
-            <span>📍 Cajicá / Bogotá, Colombia</span>
-            <span class="sep">·</span>
-            <a href="tel:+573202007912">+57 320 200 7912</a>
-            <span class="sep">·</span>
-            <a href="mailto:sergioalejandro1800@gmail.com">sergioalejandro1800@gmail.com</a>
-          </p>
-
-          <div class="hero-ctas">
-            <a class="btn-primary" href="assets/CV_Sergio_Ospina_Rocha.pdf" download data-i18n="cta_cv_co">Descargar CV Colombia</a>
-            <a class="btn-secondary" href="assets/CV_Sergio_Ospina_Rocha_Espana.pdf" download data-i18n="cta_cv_es">Descargar CV España</a>
-            <a class="btn-ghost" href="https://www.linkedin.com/in/sergio-alejandro-ospina" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="btn-ghost" href="https://wa.me/573202007912" target="_blank" rel="noopener">WhatsApp ↗</a>
-          </div>
+  <main id="top" class="page-shell">
+    <!-- OPEN EDITORIAL HERO (No boxed card wrapper) -->
+    <section class="hero-editorial">
+      <div class="hero-left">
+        <div class="availability-pill liquid-glass">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="hero_badge">Disponible · Remoto / Híbrido Colombia &amp; Barcelona</span>
         </div>
 
-        <div class="hero-photo-wrap">
-          <img src="assets/sergio_ospina.jpg?v=2" alt="Sergio Alejandro Ospina Rocha" class="hero-photo" loading="eager">
+        <h1 class="hero-display">
+          Sergio Alejandro<br>
+          <span class="serif-italic">Ospina Rocha</span>
+        </h1>
+
+        <p class="hero-headline" data-i18n="hero_headline">
+          Business Intelligence &amp; Datos · Compras SAP MM/Ariba · Máster en Administración de Negocios Digitales
+        </p>
+
+        <div class="hero-meta">
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Cajicá / Bogotá, Colombia
+          </span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <a class="meta-item" href="tel:+573202007912">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +57 320 200 7912
+          </a>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <a class="meta-item" href="mailto:sergioalejandro1800@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            sergioalejandro1800@gmail.com
+          </a>
+        </div>
+
+        <div class="hero-ctas">
+          <a class="btn-solid" href="assets/CV_Sergio_Ospina_Rocha.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span data-i18n="cta_cv_co">Descargar CV Colombia</span>
+          </a>
+          <a class="btn-glass liquid-glass" href="assets/CV_Sergio_Ospina_Rocha_Espana.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span data-i18n="cta_cv_es">Descargar CV España</span>
+          </a>
+          <a class="btn-glass liquid-glass" href="https://www.linkedin.com/in/sergio-alejandro-ospina" target="_blank" rel="noopener">
+            <span>LinkedIn</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="btn-glass liquid-glass" href="https://wa.me/573202007912" target="_blank" rel="noopener">
+            <span>WhatsApp</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
         </div>
       </div>
 
-      <!-- Verified Quantitative KPIs Bar -->
-      <div class="kpi-strip" aria-label="Indicadores clave de impacto">
-        <div class="kpi-item">
-          <span class="kpi-value">-40%</span>
-          <span class="kpi-label" data-i18n="kpi_1">Tiempo de reporting en Power BI (AMB Barcelona)</span>
-        </div>
-        <div class="kpi-item">
-          <span class="kpi-value">+25</span>
-          <span class="kpi-label" data-i18n="kpi_2">Medidas DAX en modelos presupuestarios</span>
-        </div>
-        <div class="kpi-item">
-          <span class="kpi-value">-30%</span>
-          <span class="kpi-label" data-i18n="kpi_3">Tiempos de respuesta SOLPED en SAP MM (Softys)</span>
-        </div>
-        <div class="kpi-item">
-          <span class="kpi-value">+40</span>
-          <span class="kpi-label" data-i18n="kpi_4">Solicitudes de patentes gestionadas (SIC)</span>
-        </div>
+      <div class="hero-right">
+        <figure class="portrait-glass liquid-glass">
+          <div class="portrait-inner">
+            <img src="assets/sergio_ospina.jpg?v=2" alt="Sergio Alejandro Ospina Rocha" class="hero-photo" loading="eager">
+          </div>
+          <figcaption class="portrait-caption">
+            <span class="mono-tag">UB · ECI · CPAE</span>
+            <span class="mono-tag">CO &amp; ES</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 1. Perfil Profesional (UB Master Clean Summary) -->
-    <section id="perfil" class="section card-surface">
-      <div class="section-header">
+    <!-- SWISS EDITORIAL METRICS BAND (Hairline dividers, oversized tabular numbers — zero boxed cards) -->
+    <section class="metrics-band" aria-label="Indicadores clave de impacto">
+      <div class="metric-cell">
+        <span class="metric-num">-40%</span>
+        <span class="metric-desc" data-i18n="kpi_1">Tiempo de reporting en Power BI (AMB Barcelona)</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">+25</span>
+        <span class="metric-desc" data-i18n="kpi_2">Medidas DAX en modelos presupuestarios</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">-30%</span>
+        <span class="metric-desc" data-i18n="kpi_3">Tiempos de respuesta SOLPED en SAP MM (Softys)</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">+40</span>
+        <span class="metric-desc" data-i18n="kpi_4">Solicitudes de patentes gestionadas (SIC)</span>
+      </div>
+    </section>
+
+    <!-- 01 / PERFIL PROFESIONAL -->
+    <section id="perfil" class="editorial-section">
+      <div class="section-rail">
+        <span class="section-index">01</span>
         <h2 data-i18n="sec_profile">Perfil Profesional</h2>
       </div>
-      <p class="lead-text" data-i18n="profile_body">
-        Administrador de Empresas de la Escuela Colombiana de Ingeniería Julio Garavito con <strong>Máster en Administración de Negocios Digitales</strong> por la Universitat de Barcelona (60 ECTS) y certificación reciente en <strong>Inteligencia de Negocios con Inteligencia Artificial</strong> (120 h, UNICIENCIA &amp; CPAE). Experiencia internacional y regional combinando <strong>Business Intelligence y Control Presupuestario</strong> (Power BI, DAX, SQL, Python), <strong>Compras y Abastecimiento</strong> (SAP MM, SAP Ariba SLP, Excel/VBA), gestión normativa de procesos y <strong>Analítica Digital</strong> (GA4, DataLayer, Microsoft Clarity, CRO). Enfoque analítico, comunicación ejecutiva e inglés intermedio (B2).
-      </p>
-    </section>
-
-    <!-- 2. Educación y Certificaciones (4/4) -->
-    <section id="educacion" class="section card-surface">
-      <div class="section-header">
-        <h2 data-i18n="sec_education">Educación y Certificaciones</h2>
-      </div>
-      <div class="edu-list">
-        <article class="edu-item">
-          <div class="edu-main">
-            <h3 data-i18n="edu_ub_title">Máster en Administración de Negocios Digitales (e-business &amp; e-commerce)</h3>
-            <p class="org">Universitat de Barcelona · Barcelona, España</p>
-            <p class="detail" data-i18n="edu_ub_desc">60 créditos ECTS · Enfoque en transformación digital, e-commerce, analítica web (GA4/CRO) y dirección de proyectos digitales.</p>
-          </div>
-          <span class="date-pill">2025 – 2026</span>
-        </article>
-
-        <article class="edu-item">
-          <div class="edu-main">
-            <h3 data-i18n="edu_cpae_title">Inteligencia de Negocios con Inteligencia Artificial (120 horas)</h3>
-            <p class="org">UNICIENCIA &amp; Consejo Profesional de Administración de Empresas (CPAE) · Colombia</p>
-            <p class="detail" data-i18n="edu_cpae_desc">Certificación en modelado analítico, automatización de reportes y aplicación práctica de IA generativa para Business Intelligence.</p>
-          </div>
-          <span class="date-pill">Nov 2026</span>
-        </article>
-
-        <article class="edu-item">
-          <div class="edu-main">
-            <h3 data-i18n="edu_eci_title">Pregrado en Administración de Empresas</h3>
-            <p class="org">Escuela Colombiana de Ingeniería Julio Garavito · Bogotá, Colombia</p>
-            <p class="detail" data-i18n="edu_eci_desc">Promedio aprobadas: 4.0 / 5.0 · Tarjeta Profesional CPAE vigente (N.º 189327) · Semillero de Investigación en Cultura Organizacional.</p>
-          </div>
-          <span class="date-pill">2020 – 2024</span>
-        </article>
-
-        <article class="edu-item">
-          <div class="edu-main">
-            <h3 data-i18n="edu_sena_title">Técnico en Asistencia Administrativa</h3>
-            <p class="org">Servicio Nacional de Aprendizaje (SENA) · Bogotá, Colombia</p>
-          </div>
-          <span class="date-pill">2015 – 2016</span>
-        </article>
+      <div class="section-body">
+        <p class="editorial-lead" data-i18n="profile_body">
+          Administrador de Empresas de la Escuela Colombiana de Ingeniería Julio Garavito con <strong>Máster en Administración de Negocios Digitales</strong> por la Universitat de Barcelona (60 ECTS) y certificación reciente en <strong>Inteligencia de Negocios con Inteligencia Artificial</strong> (120 h, UNICIENCIA &amp; CPAE). Experiencia internacional y regional combinando <strong>Business Intelligence y Control Presupuestario</strong> (Power BI, DAX, SQL, Python), <strong>Compras y Abastecimiento</strong> (SAP MM, SAP Ariba SLP, Excel/VBA), gestión normativa de procesos y <strong>Analítica Digital</strong> (GA4, DataLayer, Microsoft Clarity, CRO). Enfoque analítico, comunicación ejecutiva e inglés intermedio (B2).
+        </p>
       </div>
     </section>
 
-    <!-- 3. Experiencia Profesional (3 Verified Roles) -->
-    <section id="experiencia" class="section card-surface">
-      <div class="section-header">
+    <!-- 02 / EXPERIENCIA PROFESIONAL -->
+    <section id="experiencia" class="editorial-section">
+      <div class="section-rail">
+        <span class="section-index">02</span>
         <h2 data-i18n="sec_experience">Experiencia Profesional</h2>
       </div>
-
-      <div class="timeline">
-        <article class="exp-item">
-          <div class="exp-head">
-            <div>
-              <h3 data-i18n="exp_amb_role">Analista de Business Intelligence y Control Presupuestario (Prácticas)</h3>
-              <p class="org">Àrea Metropolitana de Barcelona (AMB) — Oficina Técnica de Gerencia · Barcelona, España</p>
-            </div>
-            <span class="date-pill">Ene 2026 – Jul 2026</span>
+      <div class="section-body timeline-editorial">
+        <article class="exp-row">
+          <div class="exp-meta">
+            <span class="mono-date">Ene 2026 — Jul 2026</span>
+            <span class="exp-place">Barcelona, España</span>
           </div>
-          <ul class="bullet-list">
-            <li data-i18n="exp_amb_1">Diseñé y optimicé tableros ejecutivos en <strong>Power BI</strong> (más de 25 medidas DAX y modelado Power Query) para control presupuestario y análisis de datos de vivienda pública.</li>
-            <li data-i18n="exp_amb_2">Reduje en un <strong>40% el tiempo de consolidación</strong> de reportes periódicos mediante automatización de flujos de datos y estandarización de KPIs gerenciales.</li>
-            <li data-i18n="exp_amb_3">Apoyé el seguimiento financiero y presupuestario de la Oficina Técnica de Gerencia en entorno público internacional.</li>
-          </ul>
+          <div class="exp-content">
+            <h3 data-i18n="exp_amb_role">Analista de Business Intelligence y Control Presupuestario (Prácticas)</h3>
+            <p class="exp-org">Àrea Metropolitana de Barcelona (AMB) — Oficina Técnica de Gerencia</p>
+            <ul class="editorial-bullets">
+              <li data-i18n="exp_amb_1">Diseñé y optimicé tableros ejecutivos en <strong>Power BI</strong> (más de 25 medidas DAX y modelado Power Query) para control presupuestario y análisis de datos de vivienda pública.</li>
+              <li data-i18n="exp_amb_2">Reduje en un <strong>40% el tiempo de consolidación</strong> de reportes periódicos mediante automatización de flujos de datos y estandarización de KPIs gerenciales.</li>
+              <li data-i18n="exp_amb_3">Apoyé el seguimiento financiero y presupuestario de la Oficina Técnica de Gerencia en entorno público internacional.</li>
+            </ul>
+          </div>
         </article>
 
-        <article class="exp-item">
-          <div class="exp-head">
-            <div>
-              <h3 data-i18n="exp_sic_role">Asistente de Examinador de Patentes (Apoyo Técnico-Administrativo)</h3>
-              <p class="org">Superintendencia de Industria y Comercio (SIC) · Bogotá, Colombia</p>
-            </div>
-            <span class="date-pill">Abr 2024 – Sep 2024</span>
+        <article class="exp-row">
+          <div class="exp-meta">
+            <span class="mono-date">Abr 2024 — Sep 2024</span>
+            <span class="exp-place">Bogotá, Colombia</span>
           </div>
-          <ul class="bullet-list">
-            <li data-i18n="exp_sic_1">Gestioné el análisis, verificación documental y trazabilidad de <strong>más de 40 solicitudes de patentes</strong> bajo estrictos estándares normativos y plazos legales.</li>
-            <li data-i18n="exp_sic_2">Mantuve bases de datos de seguimiento operativo, control de calidad de expedientes y consolidación de reportes de gestión.</li>
-          </ul>
+          <div class="exp-content">
+            <h3 data-i18n="exp_sic_role">Asistente de Examinador de Patentes (Apoyo Técnico-Administrativo)</h3>
+            <p class="exp-org">Superintendencia de Industria y Comercio (SIC)</p>
+            <ul class="editorial-bullets">
+              <li data-i18n="exp_sic_1">Gestioné el análisis, verificación documental y trazabilidad de <strong>más de 40 solicitudes de patentes</strong> bajo estrictos estándares normativos y plazos legales.</li>
+              <li data-i18n="exp_sic_2">Mantuve bases de datos de seguimiento operativo, control de calidad de expedientes y consolidación de reportes de gestión.</li>
+            </ul>
+          </div>
         </article>
 
-        <article class="exp-item">
-          <div class="exp-head">
-            <div>
-              <h3 data-i18n="exp_sof_role">Analista de Compras y Abastecimiento Regional (Prácticas)</h3>
-              <p class="org">Softys Gachancipá S.A. · Operaciones Colombia y Ecuador</p>
-            </div>
-            <span class="date-pill">Jul 2023 – Ene 2024</span>
+        <article class="exp-row">
+          <div class="exp-meta">
+            <span class="mono-date">Jul 2023 — Ene 2024</span>
+            <span class="exp-place">Gachancipá · CO &amp; EC</span>
           </div>
-          <ul class="bullet-list">
-            <li data-i18n="exp_sof_1">Lideré la implementación del sistema de evaluación de proveedores en <strong>SAP Ariba SLP</strong>, fortaleciendo la objetividad en selección y seguimiento de desempeño.</li>
-            <li data-i18n="exp_sof_2">Desarrollé un proyecto de tratamiento de SOLPED no atendidas en <strong>SAP MM</strong>, optimizando los tiempos de respuesta en un <strong>30%</strong> y la eficiencia del ciclo de compra.</li>
-            <li data-i18n="exp_sof_3">Automaticé cuadros comparativos de licitaciones mediante <strong>Excel avanzado y VBA</strong>, apoyé renovaciones con proveedores clave (como Falabella S.A.) y capacité a <strong>más de 60 usuarios internos</strong> en el manual de compras.</li>
-          </ul>
+          <div class="exp-content">
+            <h3 data-i18n="exp_sof_role">Analista de Compras y Abastecimiento Regional (Prácticas)</h3>
+            <p class="exp-org">Softys Gachancipá S.A. — Operaciones Colombia y Ecuador</p>
+            <ul class="editorial-bullets">
+              <li data-i18n="exp_sof_1">Lideré la implementación del sistema de evaluación de proveedores en <strong>SAP Ariba SLP</strong>, fortaleciendo la objetividad en selección y seguimiento de desempeño.</li>
+              <li data-i18n="exp_sof_2">Desarrollé un proyecto de tratamiento de SOLPED no atendidas en <strong>SAP MM</strong>, optimizando los tiempos de respuesta en un <strong>30%</strong> y la eficiencia del ciclo de compra.</li>
+              <li data-i18n="exp_sof_3">Automaticé cuadros comparativos de licitaciones mediante <strong>Excel avanzado y VBA</strong>, apoyé renovaciones con proveedores clave (como Falabella S.A.) y capacité a <strong>más de 60 usuarios internos</strong> en el manual de compras.</li>
+            </ul>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- 4. Proyectos y Liderazgo Académico (Interactive Cards + Smoke Modals) -->
-    <section id="proyectos" class="section card-surface">
-      <div class="section-header">
+    <!-- 03 / PROYECTOS EN BENTO ASIMÉTRICO LIQUID GLASS -->
+    <section id="proyectos" class="editorial-section">
+      <div class="section-rail">
+        <span class="section-index">03</span>
         <h2 data-i18n="sec_projects">Proyectos y Liderazgo Académico</h2>
-        <span class="section-hint" data-i18n="proj_hint">Haz clic en cualquier proyecto para ver el detalle</span>
+        <p class="rail-hint" data-i18n="proj_hint">Haz clic en cualquier proyecto para ver el detalle</p>
       </div>
+      <div class="section-body">
+        <div class="bento-glass">
+          <article class="project-card glass-pane liquid-glass span-7" data-project="amb" tabindex="0" role="button">
+            <div class="proj-top">
+              <span class="mono-tag">Business Intelligence · AMB</span>
+              <span class="proj-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3 data-i18n="proj_amb_title">Modelado Presupuestario en Power BI</h3>
+            <p data-i18n="proj_amb_short">Consolidación automatizada de indicadores presupuestarios y de vivienda con +25 medidas DAX, logrando un 40% menos tiempo operativo en reporting.</p>
+            <div class="tech-row">
+              <span>Power BI</span><span>DAX</span><span>Power Query</span><span>ETL</span>
+            </div>
+          </article>
 
-      <div class="projects-grid">
-        <article class="project-card" data-project="cudi" tabindex="0" role="button">
-          <div class="proj-top">
-            <span class="tag-pill">TFM · Universitat de Barcelona</span>
-            <span class="live-badge">Live ↗</span>
-          </div>
-          <h3>CUDI — Plataforma Digital Pet-Tech</h3>
-          <p data-i18n="proj_cudi_short">Ecosistema web desarrollado de extremo a extremo con arquitectura de analítica digital en GA4, DataLayer, Microsoft Clarity y optimización CRO.</p>
-          <div class="tech-row">
-            <span>GA4</span><span>DataLayer</span><span>Clarity</span><span>CRO</span><span>HTML/JS</span>
+          <article class="project-card glass-pane liquid-glass span-5" data-project="softys" tabindex="0" role="button">
+            <div class="proj-top">
+              <span class="mono-tag">Compras &amp; SAP · Softys</span>
+              <span class="proj-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3 data-i18n="proj_sof_title">Optimización SOLPED &amp; Ariba SLP</h3>
+            <p data-i18n="proj_sof_short">Rediseño del seguimiento de solicitudes de pedido en SAP MM (-30% en tiempos), evaluación de proveedores en Ariba SLP y cuadros comparativos en VBA.</p>
+            <div class="tech-row">
+              <span>SAP MM</span><span>Ariba SLP</span><span>Excel VBA</span>
+            </div>
+          </article>
+
+          <article class="project-card glass-pane liquid-glass span-5" data-project="cudi" tabindex="0" role="button">
+            <div class="proj-top">
+              <span class="mono-tag">TFM · Universitat de Barcelona</span>
+              <span class="live-pill">Live ↗</span>
+            </div>
+            <h3>CUDI — Plataforma Digital Pet-Tech</h3>
+            <p data-i18n="proj_cudi_short">Ecosistema web desarrollado de extremo a extremo con arquitectura de analítica digital en GA4, DataLayer, Microsoft Clarity y optimización CRO.</p>
+            <div class="tech-row">
+              <span>GA4</span><span>DataLayer</span><span>Clarity</span><span>CRO</span>
+            </div>
+          </article>
+
+          <article class="project-card glass-pane liquid-glass span-7" data-project="novato" tabindex="0" role="button">
+            <div class="proj-top">
+              <span class="mono-tag">Premio &amp; Liderazgo · ECI</span>
+              <span class="proj-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3 data-i18n="proj_nov_title">1.er Puesto NOVATO (BiDCU) &amp; Revista Preactiva</h3>
+            <p data-i18n="proj_nov_short">Ganador del Concurso de Emprendimiento NOVATO (plan de negocio BiDCU) y Líder de Mercadeo en Revista Universitaria Preactiva.</p>
+            <div class="tech-row">
+              <span>Estrategia</span><span>Emprendimiento</span><span>Marketing</span><span>Liderazgo</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / EDUCACIÓN Y CERTIFICACIONES -->
+    <section id="educacion" class="editorial-section">
+      <div class="section-rail">
+        <span class="section-index">04</span>
+        <h2 data-i18n="sec_education">Educación y Certificaciones</h2>
+      </div>
+      <div class="section-body edu-editorial">
+        <article class="edu-row">
+          <div class="edu-date"><span class="mono-date">2025 — 2026</span></div>
+          <div class="edu-content">
+            <h3 data-i18n="edu_ub_title">Máster en Administración de Negocios Digitales (e-business &amp; e-commerce)</h3>
+            <p class="exp-org">Universitat de Barcelona · Barcelona, España</p>
+            <p class="edu-desc" data-i18n="edu_ub_desc">60 créditos ECTS · Enfoque en transformación digital, e-commerce, analítica web (GA4/CRO) y dirección de proyectos digitales.</p>
           </div>
         </article>
 
-        <article class="project-card" data-project="amb" tabindex="0" role="button">
-          <div class="proj-top">
-            <span class="tag-pill">Business Intelligence · AMB</span>
-          </div>
-          <h3 data-i18n="proj_amb_title">Modelado Presupuestario en Power BI</h3>
-          <p data-i18n="proj_amb_short">Consolidación automatizada de indicadores presupuestarios y de vivienda con +25 medidas DAX, logrando un 40% menos tiempo operativo en reporting.</p>
-          <div class="tech-row">
-            <span>Power BI</span><span>DAX</span><span>Power Query</span><span>ETL</span>
+        <article class="edu-row">
+          <div class="edu-date"><span class="mono-date">Nov 2026</span></div>
+          <div class="edu-content">
+            <h3 data-i18n="edu_cpae_title">Inteligencia de Negocios con Inteligencia Artificial (120 horas)</h3>
+            <p class="exp-org">UNICIENCIA &amp; Consejo Profesional de Administración de Empresas (CPAE) · Colombia</p>
+            <p class="edu-desc" data-i18n="edu_cpae_desc">Certificación en modelado analítico, automatización de reportes y aplicación práctica de IA generativa para Business Intelligence.</p>
           </div>
         </article>
 
-        <article class="project-card" data-project="softys" tabindex="0" role="button">
-          <div class="proj-top">
-            <span class="tag-pill">Compras &amp; SAP · Softys</span>
-          </div>
-          <h3 data-i18n="proj_sof_title">Optimización SOLPED &amp; Ariba SLP</h3>
-          <p data-i18n="proj_sof_short">Rediseño del seguimiento de solicitudes de pedido en SAP MM (-30% en tiempos), evaluación de proveedores en Ariba SLP y cuadros comparativos en VBA.</p>
-          <div class="tech-row">
-            <span>SAP MM</span><span>Ariba SLP</span><span>Excel VBA</span><span>Proveedores</span>
+        <article class="edu-row">
+          <div class="edu-date"><span class="mono-date">2020 — 2024</span></div>
+          <div class="edu-content">
+            <h3 data-i18n="edu_eci_title">Pregrado en Administración de Empresas</h3>
+            <p class="exp-org">Escuela Colombiana de Ingeniería Julio Garavito · Bogotá, Colombia</p>
+            <p class="edu-desc" data-i18n="edu_eci_desc">Promedio aprobadas: 4.0 / 5.0 · Tarjeta Profesional CPAE vigente (N.º 189327) · Semillero de Investigación en Cultura Organizacional.</p>
           </div>
         </article>
 
-        <article class="project-card" data-project="novato" tabindex="0" role="button">
-          <div class="proj-top">
-            <span class="tag-pill">Premio &amp; Liderazgo · ECI</span>
-          </div>
-          <h3 data-i18n="proj_nov_title">1.er Puesto NOVATO (BiDCU) &amp; Revista Preactiva</h3>
-          <p data-i18n="proj_nov_short">Ganador del Concurso de Emprendimiento NOVATO (plan de negocio BiDCU) y Líder de Mercadeo en Revista Universitaria Preactiva.</p>
-          <div class="tech-row">
-            <span>Estrategia</span><span>Emprendimiento</span><span>Marketing</span><span>Liderazgo</span>
+        <article class="edu-row">
+          <div class="edu-date"><span class="mono-date">2015 — 2016</span></div>
+          <div class="edu-content">
+            <h3 data-i18n="edu_sena_title">Técnico en Asistencia Administrativa</h3>
+            <p class="exp-org">Servicio Nacional de Aprendizaje (SENA) · Bogotá, Colombia</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 5. Idiomas, Habilidades Técnicas y Competencias Profesionales -->
-    <section id="habilidades" class="section card-surface">
-      <div class="section-header">
+    <!-- 05 / IDIOMAS Y HABILIDADES -->
+    <section id="habilidades" class="editorial-section">
+      <div class="section-rail">
+        <span class="section-index">05</span>
         <h2 data-i18n="sec_skills">Idiomas, Habilidades y Competencias</h2>
       </div>
+      <div class="section-body">
+        <div class="skills-split">
+          <div class="skill-col">
+            <h3 class="mono-subhead" data-i18n="skills_tech">Herramientas Analíticas, ERP y Digitales</h3>
+            <div class="tag-cloud">
+              <span class="glass-tag featured">Power BI &amp; DAX</span>
+              <span class="glass-tag featured">Excel Avanzado &amp; VBA</span>
+              <span class="glass-tag featured">SAP MM &amp; Ariba SLP</span>
+              <span class="glass-tag">SQL</span>
+              <span class="glass-tag">Python (Análisis de Datos)</span>
+              <span class="glass-tag">Power Query / ETL</span>
+              <span class="glass-tag">Google Analytics 4 &amp; DataLayer</span>
+              <span class="glass-tag">Microsoft Clarity &amp; CRO</span>
+              <span class="glass-tag">IA Aplicada a BI</span>
+            </div>
+          </div>
 
-      <div class="skills-layout">
-        <div class="skill-group">
-          <h3 data-i18n="skills_tech">Herramientas Analíticas, ERP y Digitales</h3>
-          <div class="chip-grid">
-            <span class="skill-chip strong">Power BI &amp; DAX</span>
-            <span class="skill-chip strong">Excel Avanzado &amp; VBA</span>
-            <span class="skill-chip strong">SAP MM &amp; Ariba SLP</span>
-            <span class="skill-chip">SQL</span>
-            <span class="skill-chip">Python (Análisis de Datos)</span>
-            <span class="skill-chip">Power Query / ETL</span>
-            <span class="skill-chip">Google Analytics 4 &amp; DataLayer</span>
-            <span class="skill-chip">Microsoft Clarity &amp; CRO</span>
-            <span class="skill-chip">IA Aplicada a BI</span>
+          <div class="skill-col">
+            <h3 class="mono-subhead" data-i18n="skills_biz">Competencias de Negocio y Gestión</h3>
+            <div class="tag-cloud">
+              <span class="glass-tag featured" data-i18n="sk_proc">Compras y Gestión de Proveedores</span>
+              <span class="glass-tag featured" data-i18n="sk_budg">Control Presupuestario y Controlling</span>
+              <span class="glass-tag featured" data-i18n="sk_mkt">Marketing Digital y E-Commerce</span>
+              <span class="glass-tag" data-i18n="sk_ops">Operaciones y Mejora de Procesos</span>
+              <span class="glass-tag" data-i18n="sk_neg">Negociación Estratégica</span>
+              <span class="glass-tag" data-i18n="sk_pm">Gestión de Proyectos (Scrum)</span>
+              <span class="glass-tag" data-i18n="sk_kpi">Indicadores de Gestión (KPIs)</span>
+            </div>
           </div>
         </div>
 
-        <div class="skill-group">
-          <h3 data-i18n="skills_biz">Competencias de Negocio y Gestión</h3>
-          <div class="chip-grid">
-            <span class="skill-chip strong" data-i18n="sk_proc">Compras y Gestión de Proveedores</span>
-            <span class="skill-chip strong" data-i18n="sk_budg">Control Presupuestario y Controlling</span>
-            <span class="skill-chip strong" data-i18n="sk_mkt">Marketing Digital y E-Commerce</span>
-            <span class="skill-chip" data-i18n="sk_ops">Operaciones y Mejora de Procesos</span>
-            <span class="skill-chip" data-i18n="sk_neg">Negociación Estratégica</span>
-            <span class="skill-chip" data-i18n="sk_pm">Gestión de Proyectos (Scrum)</span>
-            <span class="skill-chip" data-i18n="sk_kpi">Indicadores de Gestión (KPIs)</span>
+        <div class="lang-strip">
+          <div class="lang-item liquid-glass">
+            <strong data-i18n="lang_es">Español</strong>
+            <span class="mono-tag" data-i18n="lang_es_lvl">Nativo</span>
           </div>
-        </div>
-      </div>
-
-      <div class="lang-bar">
-        <div class="lang-pill">
-          <strong data-i18n="lang_es">Español</strong>
-          <span data-i18n="lang_es_lvl">Nativo</span>
-        </div>
-        <div class="lang-pill">
-          <strong data-i18n="lang_en">Inglés</strong>
-          <span data-i18n="lang_en_lvl">Intermedio (B2)</span>
+          <div class="lang-item liquid-glass">
+            <strong data-i18n="lang_en">Inglés</strong>
+            <span class="mono-tag" data-i18n="lang_en_lvl">Intermedio (B2)</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Footer / Contact -->
-    <footer class="footer card-surface">
-      <div>
+    <!-- LIQUID GLASS EXECUTIVE FOOTER CAPSULE -->
+    <footer class="footer-capsule liquid-glass">
+      <div class="footer-copy">
+        <span class="mono-tag">CONTACTO DIRECTO</span>
         <h2 data-i18n="footer_title">¿Conversamos sobre una oportunidad?</h2>
         <p class="footer-sub" data-i18n="footer_sub">Disponible para roles remotos, híbridos en Bogotá / Sabana Norte o proyectos en Barcelona.</p>
       </div>
       <div class="footer-actions">
-        <a class="btn-primary" href="https://wa.me/573202007912" target="_blank" rel="noopener">WhatsApp +57 320 200 7912</a>
-        <a class="btn-secondary" href="mailto:sergioalejandro1800@gmail.com" data-i18n="footer_email">Enviar Correo</a>
-        <button id="printBtn" class="btn-ghost" type="button" data-i18n="footer_print">Imprimir / PDF</button>
+        <a class="btn-solid" href="https://wa.me/573202007912" target="_blank" rel="noopener">WhatsApp +57 320 200 7912</a>
+        <a class="btn-glass liquid-glass" href="mailto:sergioalejandro1800@gmail.com" data-i18n="footer_email">Enviar Correo</a>
+        <button id="printBtn" class="btn-glass liquid-glass" type="button" data-i18n="footer_print">Imprimir / PDF</button>
       </div>
     </footer>
   </main>
 
-  <!-- Samsung One UI Mobile Ergonomics: Thumb-Reachable Bottom Glass Bar -->
-  <div class="mobile-thumb-bar" role="navigation" aria-label="Acciones rápidas móviles">
+  <!-- Samsung One UI Mobile Ergonomics: Thumb-Reachable Liquid Glass Bar -->
+  <div class="mobile-thumb-bar liquid-glass" role="navigation" aria-label="Acciones rápidas móviles">
     <a href="assets/CV_Sergio_Ospina_Rocha.pdf" download data-i18n="mob_cv">CV PDF</a>
     <a href="https://wa.me/573202007912" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://www.linkedin.com/in/sergio-alejandro-ospina" target="_blank" rel="noopener">LinkedIn</a>
     <button id="mobLangBtn" type="button">EN</button>
   </div>
 
-  <!-- Fluent Smoke Modal: Project Details & CV Picker -->
+  <!-- Liquid Glass Smoke Modal: Project Details & CV Picker -->
   <div id="modalBackdrop" class="smoke-backdrop" hidden>
-    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet liquid-glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-glass-header">
         <h3 id="modalTitle">Detalle</h3>
-        <button id="closeModalBtn" class="glass-pill icon-btn" type="button" aria-label="Cerrar">✕</button>
+        <button id="closeModalBtn" class="glass-control icon-btn" type="button" aria-label="Cerrar">✕</button>
       </div>
       <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

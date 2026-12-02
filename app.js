@@ -244,7 +244,7 @@ function openProject(key) {
     <p><strong>${labels.res}:</strong> ${p.result}</p>
   `;
   if (p.link) {
-    html += `<div class="modal-actions"><a class="btn-primary" href="${p.link}" target="_blank" rel="noopener">${p.linkText}</a></div>`;
+    html += `<div class="modal-actions"><a class="btn-solid" href="${p.link}" target="_blank" rel="noopener">${p.linkText}</a></div>`;
   }
   openModal(p.title, html);
 }
@@ -257,11 +257,29 @@ function openCvModal() {
   const html = `
     <p>${desc}</p>
     <div class="modal-actions">
-      <a class="btn-primary" href="assets/CV_Sergio_Ospina_Rocha.pdf" download>🇨🇴 CV Colombia (ATS)</a>
-      <a class="btn-secondary" href="assets/CV_Sergio_Ospina_Rocha_Espana.pdf" download>🇪🇸 CV España / Europa</a>
+      <a class="btn-solid" href="assets/CV_Sergio_Ospina_Rocha.pdf" download>CV Colombia (ATS)</a>
+      <a class="btn-glass liquid-glass" href="assets/CV_Sergio_Ospina_Rocha_Espana.pdf" download>CV España / Europa</a>
     </div>
   `;
   openModal(title, html);
+}
+
+function initLiquidGlassSpecular() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".liquid-glass").forEach(el => {
+    let rafId = null;
+    el.addEventListener("pointermove", e => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        const rect = el.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        el.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        el.style.setProperty("--my", `${y.toFixed(1)}%`);
+        rafId = null;
+      });
+    }, { passive: true });
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -271,6 +289,8 @@ document.addEventListener("DOMContentLoaded", () => {
       document.documentElement.setAttribute("data-theme", savedTheme);
     }
   } catch (_) {}
+
+  initLiquidGlassSpecular();
 
   document.getElementById("langToggle").addEventListener("click", () => applyLang(currentLang === "es" ? "en" : "es"));
   document.getElementById("mobLangBtn").addEventListener("click", () => applyLang(currentLang === "es" ? "en" : "es"));
