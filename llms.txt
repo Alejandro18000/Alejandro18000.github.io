@@ -3,12 +3,12 @@
 > Business Operations (BizOps), Business Intelligence & Data Analytics (Power BI, DAX, SQL, Python), and Regional Procurement (SAP MM, SAP Ariba SLP). Master in Digital Business Administration (Universitat de Barcelona, 60 ECTS) and B.A. in Business Administration (Escuela Colombiana de Ingeniería Julio Garavito, CPAE #189327).
 
 ## Primary Links
-- Portfolio & Executive CV: https://alejandro18000.github.io/
+- Portfolio & Executive CV: https://alejandroospina.vercel.app/
 - LinkedIn: https://www.linkedin.com/in/sergio-alejandro-ospina
 - Torre.ai: https://torre.ai/sergioalejandroospinarocha
 - Featured Live Project (CUDI Pet-Tech Platform): https://alejandro18000.github.io/cudi-bienestar-animal/index.html
-- CV PDF (Colombia ATS): https://alejandro18000.github.io/assets/CV_Sergio_Ospina_Rocha.pdf
-- CV PDF (Spain / Europe): https://alejandro18000.github.io/assets/CV_Sergio_Ospina_Rocha_Espana.pdf
+- CV PDF (Colombia ATS): https://alejandroospina.vercel.app/assets/CV_Sergio_Ospina_Rocha.pdf
+- CV PDF (Spain / Europe): https://alejandroospina.vercel.app/assets/CV_Sergio_Ospina_Rocha_Espana.pdf
 - Email: sergioalejandro1800@gmail.com
 - Phone / WhatsApp: +57 320 200 7912
 
