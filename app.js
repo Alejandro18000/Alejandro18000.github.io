@@ -365,15 +365,21 @@ window.dataLayer = window.dataLayer || [];
 function trackEvent(eventName, params = {}) {
   try {
     const urlParams = new URLSearchParams(window.location.search);
-    window.dataLayer.push({
-      event: eventName,
+    const payload = {
       region: currentRegion,
       lang: currentLang,
       utm_source: urlParams.get("utm_source") || "direct",
       utm_medium: urlParams.get("utm_medium") || "none",
       utm_campaign: urlParams.get("utm_campaign") || "portfolio_2026",
       ...params
-    });
+    };
+    window.dataLayer.push({ event: eventName, ...payload });
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, payload);
+    }
+    if (typeof window.clarity === "function") {
+      window.clarity("event", eventName);
+    }
   } catch (_) {}
 }
 

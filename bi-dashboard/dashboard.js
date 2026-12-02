@@ -149,9 +149,21 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   ["fRegion", "fQuarter", "fCategory"].forEach(id => {
-    document.getElementById(id).addEventListener("change", renderDashboard);
+    document.getElementById(id).addEventListener("change", () => {
+      renderDashboard();
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "bi_dashboard_filter", {
+          region_filter: document.getElementById("fRegion").value,
+          quarter_filter: document.getElementById("fQuarter").value,
+          category_filter: document.getElementById("fCategory").value
+        });
+      }
+    });
   });
-  document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+  document.getElementById("exportCsvBtn").addEventListener("click", () => {
+    exportCsv();
+    if (typeof window.gtag === "function") window.gtag("event", "bi_dashboard_csv_export");
+  });
 
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
