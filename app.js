@@ -39,6 +39,8 @@ const I18N = {
     sec_projects: "Proyectos y Liderazgo Académico",
     proj_hint: "Haz clic en cualquier proyecto para ver el detalle",
     proj_cudi_short: "Ecosistema web desarrollado de extremo a extremo con arquitectura de analítica digital en GA4, DataLayer, Microsoft Clarity y optimización CRO.",
+    proj_cudi_visit: "Abrir CUDI en vivo",
+    proj_case_study: "Ver caso técnico",
     proj_amb_title: "Modelado Presupuestario en Power BI",
     proj_amb_short: "Consolidación automatizada de indicadores presupuestarios y de vivienda con +25 medidas DAX, logrando un 40% menos tiempo operativo en reporting.",
     proj_sof_title: "Optimización SOLPED & Ariba SLP",
@@ -105,6 +107,8 @@ const I18N = {
     sec_projects: "Projects & Academic Leadership",
     proj_hint: "Click any project card for full details",
     proj_cudi_short: "End-to-end web platform built with digital analytics architecture in GA4, DataLayer, Microsoft Clarity, and CRO optimization.",
+    proj_cudi_visit: "Open Live CUDI",
+    proj_case_study: "View Case Study",
     proj_amb_title: "Budget Control Modeling in Power BI",
     proj_amb_short: "Automated consolidation of budget and housing indicators with 25+ DAX measures, cutting reporting effort by 40%.",
     proj_sof_title: "SOLPED Optimization & Ariba SLP Rollout",
@@ -306,11 +310,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape" && !modalBackdrop.hidden) closeModal();
   });
 
-  document.querySelectorAll(".project-card").forEach(card => {
-    const id = card.getAttribute("data-project");
-    card.addEventListener("click", () => openProject(id));
-    card.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(id); }
-    });
+  document.querySelectorAll(".project-card, .project-trigger").forEach(el => {
+    const id = el.getAttribute("data-project");
+    el.addEventListener("click", () => openProject(id));
+    if (el.classList.contains("project-card")) {
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(id); }
+      });
+    }
   });
 });

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <!-- Optical Layer 0: Architectural Ambient Light Field (gives Liquid Glass real light & color to refract) -->
@@ -227,6 +227,42 @@
       </div>
       <div class="section-body">
         <div class="bento-glass">
+          <!-- Featured Flagship Showcase: CUDI with Live macOS Safari Glass Preview -->
+          <article class="project-featured glass-pane liquid-glass span-12">
+            <div class="featured-copy">
+              <div class="proj-top">
+                <span class="mono-tag">TFM · Universitat de Barcelona</span>
+                <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>Live ↗</span>
+              </div>
+              <h3>CUDI — Plataforma Digital Pet-Tech</h3>
+              <p data-i18n="proj_cudi_short">Ecosistema web desarrollado de extremo a extremo con arquitectura de analítica digital en GA4, DataLayer, Microsoft Clarity y optimización CRO.</p>
+              <div class="tech-row">
+                <span>GA4</span><span>DataLayer</span><span>Clarity</span><span>CRO</span><span>HTML/JS</span>
+              </div>
+              <div class="featured-actions">
+                <a class="btn-solid btn-sm" href="https://alejandro18000.github.io/cudi-bienestar-animal/index.html" target="_blank" rel="noopener">
+                  <span data-i18n="proj_cudi_visit">Abrir CUDI en vivo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button class="btn-glass liquid-glass btn-sm project-trigger" type="button" data-project="cudi" data-i18n="proj_case_study">Ver caso técnico</button>
+              </div>
+            </div>
+
+            <a class="browser-preview" href="https://alejandro18000.github.io/cudi-bienestar-animal/index.html" target="_blank" rel="noopener" aria-label="Abrir vista previa en vivo de CUDI">
+              <div class="browser-chrome">
+                <div class="browser-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="browser-url">alejandro18000.github.io/cudi-bienestar-animal</div>
+                <span class="browser-ext" aria-hidden="true">↗</span>
+              </div>
+              <div class="browser-viewport">
+                <img src="assets/cudi_preview.jpg" alt="Vista previa en vivo de la plataforma CUDI Bienestar Animal" loading="lazy">
+                <span class="preview-hover-pill liquid-glass" data-i18n="proj_cudi_visit">Abrir CUDI en vivo</span>
+              </div>
+            </a>
+          </article>
+
           <article class="project-card glass-pane liquid-glass span-7" data-project="amb" tabindex="0" role="button">
             <div class="proj-top">
               <span class="mono-tag">Business Intelligence · AMB</span>
@@ -251,25 +287,15 @@
             </div>
           </article>
 
-          <article class="project-card glass-pane liquid-glass span-5" data-project="cudi" tabindex="0" role="button">
-            <div class="proj-top">
-              <span class="mono-tag">TFM · Universitat de Barcelona</span>
-              <span class="live-pill">Live ↗</span>
+          <article class="project-card project-wide glass-pane liquid-glass span-12" data-project="novato" tabindex="0" role="button">
+            <div class="wide-main">
+              <div class="proj-top">
+                <span class="mono-tag">Premio &amp; Liderazgo · ECI</span>
+                <span class="proj-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 data-i18n="proj_nov_title">1.er Puesto NOVATO (BiDCU) &amp; Revista Preactiva</h3>
+              <p data-i18n="proj_nov_short">Ganador del Concurso de Emprendimiento NOVATO (plan de negocio BiDCU) y Líder de Mercadeo en Revista Universitaria Preactiva.</p>
             </div>
-            <h3>CUDI — Plataforma Digital Pet-Tech</h3>
-            <p data-i18n="proj_cudi_short">Ecosistema web desarrollado de extremo a extremo con arquitectura de analítica digital en GA4, DataLayer, Microsoft Clarity y optimización CRO.</p>
-            <div class="tech-row">
-              <span>GA4</span><span>DataLayer</span><span>Clarity</span><span>CRO</span>
-            </div>
-          </article>
-
-          <article class="project-card glass-pane liquid-glass span-7" data-project="novato" tabindex="0" role="button">
-            <div class="proj-top">
-              <span class="mono-tag">Premio &amp; Liderazgo · ECI</span>
-              <span class="proj-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3 data-i18n="proj_nov_title">1.er Puesto NOVATO (BiDCU) &amp; Revista Preactiva</h3>
-            <p data-i18n="proj_nov_short">Ganador del Concurso de Emprendimiento NOVATO (plan de negocio BiDCU) y Líder de Mercadeo en Revista Universitaria Preactiva.</p>
             <div class="tech-row">
               <span>Estrategia</span><span>Emprendimiento</span><span>Marketing</span><span>Liderazgo</span>
             </div>
@@ -406,6 +432,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
