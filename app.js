@@ -359,6 +359,39 @@ function initLiquidGlassSpecular() {
   });
 }
 
+window.dataLayer = window.dataLayer || [];
+function trackEvent(eventName, params = {}) {
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    window.dataLayer.push({
+      event: eventName,
+      region: currentRegion,
+      lang: currentLang,
+      utm_source: urlParams.get("utm_source") || "direct",
+      utm_medium: urlParams.get("utm_medium") || "none",
+      utm_campaign: urlParams.get("utm_campaign") || "portfolio_2026",
+      ...params
+    });
+  } catch (_) {}
+}
+
+function initSemTracking() {
+  trackEvent("portfolio_view");
+  ["navCvLink", "heroCvLink", "mobCvLink"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", () => trackEvent("cv_download", { placement: id }));
+  });
+  document.querySelectorAll('a[href*="wa.me"]').forEach(el => {
+    el.addEventListener("click", () => trackEvent("contact_whatsapp"));
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(el => {
+    el.addEventListener("click", () => trackEvent("contact_email"));
+  });
+  document.querySelectorAll('a[href*="cudi-bienestar-animal"]').forEach(el => {
+    el.addEventListener("click", () => trackEvent("cudi_live_click"));
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   try {
     const savedTheme = localStorage.getItem("sergio_cv_theme");
@@ -369,6 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   applyRegion(currentRegion, currentLang);
   initLiquidGlassSpecular();
+  initSemTracking();
 
   document.getElementById("langToggle").addEventListener("click", () => applyLang(currentLang === "es" ? "en" : "es"));
   document.getElementById("mobLangBtn").addEventListener("click", () => applyLang(currentLang === "es" ? "en" : "es"));
