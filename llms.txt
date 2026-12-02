@@ -6,6 +6,8 @@
 - Portfolio & Executive CV: https://alejandroospina.vercel.app/
 - LinkedIn: https://www.linkedin.com/in/sergio-alejandro-ospina
 - Torre.ai: https://torre.ai/sergioalejandroospinarocha
+- Featured Live BI & SAP Controlling Dashboard (Interactive + Star Schema + SQL + DAX + Python ETL): https://alejandroospina.vercel.app/bi-dashboard/
+- Technical BI/SQL/Python/DAX Source Code: https://github.com/Alejandro18000/Alejandro18000.github.io/tree/main/bi-dashboard/code
 - Featured Live Project (CUDI Pet-Tech Platform): https://alejandro18000.github.io/cudi-bienestar-animal/index.html
 - CV PDF (Colombia ATS): https://alejandroospina.vercel.app/assets/CV_Sergio_Ospina_Rocha.pdf
 - CV PDF (Spain / Europe): https://alejandroospina.vercel.app/assets/CV_Sergio_Ospina_Rocha_Espana.pdf

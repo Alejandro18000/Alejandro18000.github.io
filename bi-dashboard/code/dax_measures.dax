@@ -1,0 +1,51 @@
+// ============================================================================
+// Power BI DAX Measures — Executive Budget Controlling & SAP MM Procurement
+// Author: Alejandro Ospina Rocha (https://alejandroospina.vercel.app/)
+// Star Schema: Fact_Budget_Procurement -> Dim_Date, Dim_CostCenter, Dim_Vendor
+// ============================================================================
+
+Total Budget (EUR) =
+SUM ( Fact_Budget_Procurement[Budget_EUR] )
+
+Total Actual Spend (EUR) =
+SUM ( Fact_Budget_Procurement[Actual_EUR] )
+
+Budget Execution % =
+DIVIDE ( [Total Actual Spend (EUR)], [Total Budget (EUR)], 0 )
+
+Budget Variance (EUR) =
+[Total Actual Spend (EUR)] - [Total Budget (EUR)]
+
+Budget Variance % =
+DIVIDE ( [Budget Variance (EUR)], [Total Budget (EUR)], 0 )
+
+YTD Actual Spend =
+TOTALYTD ( [Total Actual Spend (EUR)], Dim_Date[Date] )
+
+Avg SOLPED SLA (Days) =
+AVERAGE ( Fact_Budget_Procurement[SOLPED_SLA_Days] )
+
+SOLPED SLA Compliance % (<= 5 Days) =
+VAR CompliantOrders =
+    CALCULATE (
+        COUNTROWS ( Fact_Budget_Procurement ),
+        Fact_Budget_Procurement[SOLPED_SLA_Days] <= 5
+    )
+RETURN
+    DIVIDE ( CompliantOrders, COUNTROWS ( Fact_Budget_Procurement ), 0 )
+
+Ariba Weighted Vendor Score =
+DIVIDE (
+    SUMX (
+        Fact_Budget_Procurement,
+        Fact_Budget_Procurement[Actual_EUR] * RELATED ( Dim_Vendor[Ariba_SLP_Score] )
+    ),
+    [Total Actual Spend (EUR)],
+    0
+)
+
+Reporting Efficiency Gain % =
+VAR BaselineHours = 25.0
+VAR AutomatedHours = 15.0
+RETURN
+    DIVIDE ( BaselineHours - AutomatedHours, BaselineHours, 0 )

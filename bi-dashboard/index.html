@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive BI &amp; SAP Controlling Dashboard — Alejandro Ospina Rocha</title>
+  <meta name="description" content="Tablero interactivo en vivo de Controlling Presupuestario y Compras SAP MM / Ariba SLP con Star Schema, SQL, DAX y Python ETL. Portafolio técnico de Alejandro Ospina Rocha.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=4">
+  <style>
+    .dash-shell { max-width: 1180px; margin: 0 auto; padding: 18px 24px 72px; }
+    .dash-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 26px 0 22px; }
+    .dash-title h1 { margin: 8px 0 6px; font-size: clamp(28px, 4vw, 44px); line-height: 1.06; letter-spacing: -0.03em; }
+    .dash-title p { margin: 0; color: var(--text-secondary); font-size: 14.5px; max-width: 680px; }
+    .dash-tabs { display: inline-flex; padding: 5px; border-radius: var(--radius-pill); gap: 4px; }
+    .tab-btn { border: none; background: transparent; color: var(--text-secondary); font-family: var(--font-sans); font-size: 13px; font-weight: 600; padding: 9px 18px; border-radius: var(--radius-pill); cursor: pointer; transition: all 0.2s ease; }
+    .tab-btn.active { background: var(--ink-solid); color: var(--ink-on-solid); box-shadow: 0 6px 18px -6px rgba(10,25,47,0.35); }
+
+    .slicer-bar { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 12px; padding: 16px 18px; border-radius: var(--radius-lg); margin-bottom: 20px; align-items: end; }
+    .slicer-group { display: flex; flex-direction: column; gap: 6px; }
+    .slicer-group label { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; }
+    .slicer-group select { width: 100%; height: 38px; border-radius: 11px; border: 1px solid var(--hairline-strong); background: var(--glass-bg-strong); color: var(--text-primary); font-family: var(--font-sans); font-size: 13px; font-weight: 600; padding: 0 12px; cursor: pointer; }
+    [data-theme="dark"] .slicer-group select option { background: #0f172a; color: #f8fafc; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .kpi-card { padding: 20px 22px; border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 6px; }
+    .kpi-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kpi-val { font-family: var(--font-serif); font-size: clamp(32px, 3.6vw, 44px); line-height: 1; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+    .kpi-sub { font-size: 12.5px; color: var(--text-muted); }
+    .delta-badge { font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: var(--radius-pill); }
+    .delta-good { background: rgba(16,185,129,0.14); color: var(--success); }
+    .delta-warn { background: rgba(245,158,11,0.16); color: #d97706; }
+
+    .charts-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-bottom: 20px; }
+    .panel-card { padding: 22px 24px; border-radius: var(--radius-lg); }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .panel-head h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono); }
+    .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+
+    .bar-chart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: end; height: 220px; padding-top: 16px; border-bottom: 1px solid var(--hairline); }
+    .q-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 8px; }
+    .q-bars { display: flex; align-items: flex-end; gap: 7px; height: 175px; width: 100%; justify-content: center; }
+    .bar-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 32px; gap: 4px; }
+    .bar-val { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+    .bar-fill { width: 100%; border-radius: 8px 8px 3px 3px; transition: height 0.45s cubic-bezier(0.22,1,0.36,1); min-height: 6px; }
+    .bar-budget { background: rgba(148,163,184,0.45); border: 1px solid var(--hairline-strong); }
+    .bar-actual { background: linear-gradient(180deg, #0b57d0 0%, #38bdf8 100%); }
+    .q-lbl { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-secondary); padding-bottom: 6px; }
+
+    .sla-list { display: flex; flex-direction: column; gap: 14px; }
+    .sla-row { display: flex; flex-direction: column; gap: 6px; }
+    .sla-meta { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+    .sla-track { height: 10px; border-radius: var(--radius-pill); background: var(--hairline); overflow: hidden; }
+    .sla-fill { height: 100%; border-radius: var(--radius-pill); transition: width 0.45s cubic-bezier(0.22,1,0.36,1); }
+    .sla-before { background: rgba(148,163,184,0.65); }
+    .sla-after { background: linear-gradient(90deg, #10b981, #0ea5e9); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding: 10px 12px; border-bottom: 1px solid var(--hairline-strong); }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--hairline); font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+
+    .schema-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .schema-box { padding: 16px 18px; border-radius: var(--radius-md); border: 1px solid var(--hairline-strong); background: var(--glass-bg-strong); }
+    .schema-box.fact { border-color: var(--accent); background: var(--accent-soft); }
+    .schema-box h3 { margin: 0 0 8px; font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); }
+    .schema-box ul { margin: 0; padding-left: 16px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary); line-height: 1.65; }
+
+    .code-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .code-panel pre { margin: 0; padding: 16px 18px; border-radius: 14px; background: #0a101d; color: #e2e8f0; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; overflow-x: auto; border: 1px solid rgba(255,255,255,0.08); }
+    .disclaimer { margin-top: 18px; font-size: 12px; color: var(--text-muted); text-align: center; }
+
+    [hidden] { display: none !important; }
+    @media (max-width: 960px) {
+      .slicer-bar, .kpi-grid, .charts-grid, .schema-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-sapphire"></div>
+    <div class="ambient-orb orb-glacial"></div>
+    <div class="ambient-orb orb-champagne"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <header class="glass-nav-wrap">
+    <nav class="glass-nav liquid-glass" aria-label="Navegación tablero">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">AO</span>
+        <span class="brand-name">← Volver al Portafolio</span>
+      </a>
+      <div class="nav-actions">
+        <a class="glass-control" href="https://github.com/Alejandro18000/Alejandro18000.github.io/tree/main/bi-dashboard/code" target="_blank" rel="noopener">GitHub Code ↗</a>
+        <button id="themeToggle" class="glass-control icon-btn" type="button" aria-label="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dash-shell">
+    <section class="dash-top">
+      <div class="dash-title">
+        <span class="mono-tag">LIVE ANALYTICS SUITE · STAR SCHEMA · SQL · DAX · PYTHON</span>
+        <h1>Controlling Presupuestario &amp; <span class="serif-italic">Compras SAP</span></h1>
+        <p>Demo interactiva modelada sobre flujos reales de Controlling (AMB Barcelona) y Abastecimiento Regional SAP MM / Ariba SLP (Softys CO/EC) usando datos sintéticos anonimizados.</p>
+      </div>
+      <div class="dash-tabs liquid-glass" role="tablist">
+        <button class="tab-btn active" data-tab="exec" type="button">Tablero Ejecutivo</button>
+        <button class="tab-btn" data-tab="arch" type="button">Star Schema, SQL, DAX &amp; Python</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: EXECUTIVE INTERACTIVE DASHBOARD -->
+    <div id="tab-exec">
+      <section class="slicer-bar liquid-glass" aria-label="Filtros interactivos">
+        <div class="slicer-group">
+          <label for="fRegion">Unidad / Región</label>
+          <select id="fRegion">
+            <option value="ALL">Todas las Unidades (ES · CO · EC)</option>
+            <option value="ES">Barcelona · Controlling Público</option>
+            <option value="CO">Colombia · Compras SAP MM</option>
+            <option value="EC">Ecuador · Compras SAP MM</option>
+          </select>
+        </div>
+        <div class="slicer-group">
+          <label for="fQuarter">Trimestre Fiscal</label>
+          <select id="fQuarter">
+            <option value="ALL">Año Completo (Q1 – Q4)</option>
+            <option value="Q1">Q1</option>
+            <option value="Q2">Q2</option>
+            <option value="Q3">Q3</option>
+            <option value="Q4">Q4</option>
+          </select>
+        </div>
+        <div class="slicer-group">
+          <label for="fCategory">Categoría de Gasto</label>
+          <select id="fCategory">
+            <option value="ALL">Todas las Categorías</option>
+            <option value="Infraestructura">Infraestructura &amp; Obras</option>
+            <option value="Vivienda Pública">Vivienda Pública</option>
+            <option value="Suministros Industriales">Suministros Industriales</option>
+            <option value="Logística">Logística &amp; Transporte</option>
+          </select>
+        </div>
+        <button id="exportCsvBtn" class="btn-solid btn-sm" type="button">Exportar CSV</button>
+      </section>
+
+      <section class="kpi-grid">
+        <article class="kpi-card liquid-glass">
+          <div class="kpi-head"><span class="mono-tag">Ejecución Presupuestaria</span><span id="kpiExecDelta" class="delta-badge delta-good">96.2%</span></div>
+          <div id="kpiActual" class="kpi-val">€0.00M</div>
+          <div id="kpiBudgetSub" class="kpi-sub">de €0.00M presupuestados</div>
+        </article>
+        <article class="kpi-card liquid-glass">
+          <div class="kpi-head"><span class="mono-tag">SLA SOLPED SAP MM</span><span class="delta-badge delta-good">-30% ciclo</span></div>
+          <div id="kpiSla" class="kpi-val">3.4 d</div>
+          <div id="kpiSlaSub" class="kpi-sub">Cumplimiento ≤5 días: 91%</div>
+        </article>
+        <article class="kpi-card liquid-glass">
+          <div class="kpi-head"><span class="mono-tag">Ahorro Reporting BI</span><span class="delta-badge delta-good">-40% tiempo</span></div>
+          <div class="kpi-val">10 h/sem</div>
+          <div class="kpi-sub">Power Query ETL + 25 medidas DAX</div>
+        </article>
+        <article class="kpi-card liquid-glass">
+          <div class="kpi-head"><span class="mono-tag">Score Ariba SLP</span><span class="delta-badge delta-good">Ponderado</span></div>
+          <div id="kpiAriba" class="kpi-val">89.4</div>
+          <div id="kpiOrdersSub" class="kpi-sub">0 SOLPED analizadas</div>
+        </article>
+      </section>
+
+      <section class="charts-grid">
+        <article class="panel-card liquid-glass">
+          <div class="panel-head">
+            <h2>Presupuesto vs. Ejecución Real por Trimestre (k€)</h2>
+            <div class="legend">
+              <span><i style="background:rgba(148,163,184,0.55)"></i>Presupuesto</span>
+              <span><i style="background:#0b57d0"></i>Real</span>
+            </div>
+          </div>
+          <div id="quarterChart" class="bar-chart"></div>
+        </article>
+
+        <article class="panel-card liquid-glass">
+          <div class="panel-head">
+            <h2>Impacto Operativo: Antes vs. Después</h2>
+            <span class="mono-tag">KPI BENCHMARK</span>
+          </div>
+          <div class="sla-list">
+            <div class="sla-row">
+              <div class="sla-meta"><span>Consolidación Reporting (Manual)</span><span class="mono-date">25.0 h/sem</span></div>
+              <div class="sla-track"><div class="sla-fill sla-before" style="width:100%"></div></div>
+            </div>
+            <div class="sla-row">
+              <div class="sla-meta"><span>Power BI + Power Query ETL (-40%)</span><span class="mono-date">15.0 h/sem</span></div>
+              <div class="sla-track"><div class="sla-fill sla-after" style="width:60%"></div></div>
+            </div>
+            <div class="sla-row" style="margin-top:8px">
+              <div class="sla-meta"><span>Ciclo SOLPED SAP MM (Línea Base)</span><span class="mono-date">5.2 días</span></div>
+              <div class="sla-track"><div class="sla-fill sla-before" style="width:86%"></div></div>
+            </div>
+            <div class="sla-row">
+              <div class="sla-meta"><span>Ciclo SOLPED Optimizado (-30%)</span><span id="slaAfterLabel" class="mono-date">3.5 días</span></div>
+              <div class="sla-track"><div id="slaAfterBar" class="sla-fill sla-after" style="width:58%"></div></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel-card liquid-glass">
+        <div class="panel-head">
+          <h2>Detalle por Categoría y Desviación Presupuestaria</h2>
+          <span class="mono-tag">FILTRADO EN TIEMPO REAL</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Unidad</th>
+                <th>Categoría</th>
+                <th>SOLPEDs</th>
+                <th>Presupuesto</th>
+                <th>Real</th>
+                <th>Desviación</th>
+                <th>SLA Prom.</th>
+                <th>Ariba SLP</th>
+              </tr>
+            </thead>
+            <tbody id="detailBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: STAR SCHEMA + SQL + DAX + PYTHON ETL -->
+    <div id="tab-arch" hidden>
+      <section class="panel-card liquid-glass" style="margin-bottom:20px">
+        <div class="panel-head">
+          <h2>Modelo Dimensional Estrella (Star Schema)</h2>
+          <span class="mono-tag">POWER BI · SQL DATA MART</span>
+        </div>
+        <div class="schema-grid">
+          <div class="schema-box">
+            <h3>Dim_Date</h3>
+            <ul><li>date_key (PK)</li><li>fiscal_year</li><li>fiscal_quarter</li><li>month_name</li></ul>
+          </div>
+          <div class="schema-box fact">
+            <h3>Fact_Budget_Procurement</h3>
+            <ul><li>solped_id (PK)</li><li>date_key / cc_key / vendor_key (FK)</li><li>budget_eur · actual_eur · variance_eur</li><li>solped_sla_days · is_sla_compliant</li></ul>
+          </div>
+          <div class="schema-box">
+            <h3>Dim_Vendor (SAP Ariba)</h3>
+            <ul><li>vendor_key (PK)</li><li>vendor_name · country</li><li>ariba_slp_score (0-100)</li><li>strategic_tier</li></ul>
+          </div>
+          <div class="schema-box">
+            <h3>Dim_CostCenter</h3>
+            <ul><li>cc_key (PK)</li><li>business_unit (ES / CO / EC)</li><li>department_owner</li></ul>
+          </div>
+          <div class="schema-box">
+            <h3>Dim_Category</h3>
+            <ul><li>category_key (PK)</li><li>category_name</li><li>capex_opex_flag</li></ul>
+          </div>
+          <div class="schema-box">
+            <h3>Fricción de Datos Resuelta</h3>
+            <ul><li>Fechas mixtas DD/MM vs ISO</li><li>SOLPED duplicadas (ROW_NUMBER)</li><li>Monedas COP/USD → EUR</li><li>Centros de costo nulos</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="code-grid">
+        <section class="panel-card code-panel liquid-glass">
+          <div class="panel-head">
+            <h2>1. SQL Analítico (CTEs + Window Functions: YTD &amp; Ranking)</h2>
+            <a class="glass-control" href="code/analytics_queries.sql" download>Descargar .sql</a>
+          </div>
+          <pre><code>WITH cleaned_solped AS (
+  SELECT solped_id, UPPER(TRIM(country_code)) AS country_code,
+         COALESCE(NULLIF(TRIM(cost_center), ''), 'UNASSIGNED_CC') AS cost_center,
+         GREATEST(0, (approved_date - created_date)) AS sla_days,
+         budget_eur, actual_eur,
+         ROW_NUMBER() OVER (PARTITION BY solped_id ORDER BY updated_at DESC) AS rn
+  FROM raw_sap_mm_solped
+)
+SELECT country_code, fiscal_quarter, category_name,
+       SUM(actual_eur) OVER (PARTITION BY country_code ORDER BY fiscal_quarter) AS ytd_actual_eur,
+       DENSE_RANK() OVER (PARTITION BY country_code, fiscal_quarter ORDER BY ABS(variance_eur) DESC) AS priority_rank
+FROM quarterly_summary;</code></pre>
+        </section>
+
+        <section class="panel-card code-panel liquid-glass">
+          <div class="panel-head">
+            <h2>2. Medidas DAX (Power BI Controlling &amp; Ariba Weighted Score)</h2>
+            <a class="glass-control" href="code/dax_measures.dax" download>Descargar .dax</a>
+          </div>
+          <pre><code>SOLPED SLA Compliance % (&lt;= 5 Days) =
+VAR CompliantOrders =
+    CALCULATE ( COUNTROWS ( Fact_Budget_Procurement ), Fact_Budget_Procurement[SOLPED_SLA_Days] &lt;= 5 )
+RETURN DIVIDE ( CompliantOrders, COUNTROWS ( Fact_Budget_Procurement ), 0 )
+
+Ariba Weighted Vendor Score =
+DIVIDE (
+    SUMX ( Fact_Budget_Procurement, Fact_Budget_Procurement[Actual_EUR] * RELATED ( Dim_Vendor[Ariba_SLP_Score] ) ),
+    [Total Actual Spend (EUR)], 0
+)</code></pre>
+        </section>
+
+        <section class="panel-card code-panel liquid-glass">
+          <div class="panel-head">
+            <h2>3. Pipeline Python ETL (Limpieza de Datos Sucios ERP → Fact Table)</h2>
+            <a class="glass-control" href="code/etl_clean_pipeline.py" download>Descargar .py</a>
+          </div>
+          <pre><code>df = df.sort_values("updated_at").drop_duplicates(subset=["solped_id"], keep="last")
+df["created_date"] = pd.to_datetime(df["created_date"], errors="coerce", dayfirst=True)
+df["sla_days"] = (df["approved_date"] - df["created_date"]).dt.days.clip(lower=0)
+df["budget_eur"] = (df["budget_local"] * df["currency"].map(FX_TO_EUR)).round(2)
+df[fact_cols].to_csv(out_dir / "Fact_Budget_Procurement.csv", index=False)</code></pre>
+        </section>
+      </div>
+    </div>
+
+    <p class="disclaimer">Nota: Los valores mostrados corresponden a un dataset sintético anonimizado diseñado para demostrar arquitectura BI, SQL, DAX y Python ETL respetando la confidencialidad corporativa.</p>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
