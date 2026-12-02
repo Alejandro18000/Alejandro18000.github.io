@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sergio Alejandro Ospina Rocha — BI &amp; Datos | Compras SAP | Negocios Digitales</title>
-  <meta name="description" content="Administrador de Empresas (ECI) con Máster en Administración de Negocios Digitales (Universitat de Barcelona). Experiencia en Business Intelligence (Power BI/DAX), Compras SAP MM/Ariba, Controlling y Analítica Digital.">
-  <meta property="og:title" content="Sergio Alejandro Ospina Rocha — Portafolio &amp; CV 2026">
+  <title>Alejandro Ospina Rocha — BI &amp; Datos | Compras SAP | Negocios Digitales</title>
+  <meta name="description" content="Alejandro Ospina Rocha — Administrador de Empresas (ECI) con Máster en Administración de Negocios Digitales (Universitat de Barcelona). Experiencia en Business Intelligence (Power BI/DAX), Compras SAP MM/Ariba, Controlling y Analítica Digital.">
+  <meta property="og:title" content="Alejandro Ospina Rocha — Portafolio &amp; CV 2026">
   <meta property="og:description" content="Business Intelligence (Power BI/DAX) · Compras SAP MM/Ariba · Máster en Administración de Negocios Digitales (UB).">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,8 +38,8 @@
   <header class="glass-nav-wrap" role="banner">
     <nav class="glass-nav liquid-glass" aria-label="Navegación principal">
       <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true">SO</span>
-        <span class="brand-name">Sergio Ospina</span>
+        <span class="brand-mark" aria-hidden="true">AO</span>
+        <span class="brand-name">Alejandro Ospina</span>
       </a>
 
       <ul class="nav-links">
@@ -56,7 +56,7 @@
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <button id="openCvModalBtn" class="btn-solid btn-sm" type="button" data-i18n="nav_cv">Descargar CV</button>
+        <a id="navCvLink" class="btn-solid btn-sm" href="assets/CV_Sergio_Ospina_Rocha.pdf" download data-i18n="nav_cv">Descargar CV</a>
       </div>
     </nav>
   </header>
@@ -71,7 +71,7 @@
         </div>
 
         <h1 class="hero-display">
-          Sergio Alejandro<br>
+          Alejandro<br>
           <span class="serif-italic">Ospina Rocha</span>
         </h1>
 
@@ -82,7 +82,7 @@
         <div class="hero-meta">
           <span class="meta-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            Cajicá / Bogotá, Colombia
+            <span id="heroLocation">Cajicá / Bogotá, Colombia</span>
           </span>
           <span class="meta-sep" aria-hidden="true">/</span>
           <a class="meta-item" href="tel:+573202007912">
@@ -97,13 +97,9 @@
         </div>
 
         <div class="hero-ctas">
-          <a class="btn-solid" href="assets/CV_Sergio_Ospina_Rocha.pdf" download>
+          <a id="heroCvLink" class="btn-solid" href="assets/CV_Sergio_Ospina_Rocha.pdf" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-            <span data-i18n="cta_cv_co">Descargar CV Colombia</span>
-          </a>
-          <a class="btn-glass liquid-glass" href="assets/CV_Sergio_Ospina_Rocha_Espana.pdf" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-            <span data-i18n="cta_cv_es">Descargar CV España</span>
+            <span data-i18n="cta_cv">Descargar CV (PDF)</span>
           </a>
           <a class="btn-glass liquid-glass" href="https://www.linkedin.com/in/sergio-alejandro-ospina" target="_blank" rel="noopener">
             <span>LinkedIn</span>
@@ -113,17 +109,21 @@
             <span>WhatsApp</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
+          <a class="btn-glass liquid-glass" href="https://alejandro18000.github.io/cudi-bienestar-animal/index.html" target="_blank" rel="noopener">
+            <span data-i18n="cta_cudi">Ver CUDI</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
         </div>
       </div>
 
       <div class="hero-right">
         <figure class="portrait-glass liquid-glass">
           <div class="portrait-inner">
-            <img src="assets/sergio_ospina.jpg?v=2" alt="Sergio Alejandro Ospina Rocha" class="hero-photo" loading="eager">
+            <img src="assets/sergio_ospina.jpg?v=2" alt="Alejandro Ospina Rocha" class="hero-photo" loading="eager">
           </div>
           <figcaption class="portrait-caption">
             <span class="mono-tag">UB · ECI · CPAE</span>
-            <span class="mono-tag">CO &amp; ES</span>
+            <span id="portraitRegion" class="mono-tag">COLOMBIA</span>
           </figcaption>
         </figure>
       </div>
@@ -415,7 +415,7 @@
 
   <!-- Samsung One UI Mobile Ergonomics: Thumb-Reachable Liquid Glass Bar -->
   <div class="mobile-thumb-bar liquid-glass" role="navigation" aria-label="Acciones rápidas móviles">
-    <a href="assets/CV_Sergio_Ospina_Rocha.pdf" download data-i18n="mob_cv">CV PDF</a>
+    <a id="mobCvLink" href="assets/CV_Sergio_Ospina_Rocha.pdf" download data-i18n="mob_cv">CV PDF</a>
     <a href="https://wa.me/573202007912" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://www.linkedin.com/in/sergio-alejandro-ospina" target="_blank" rel="noopener">LinkedIn</a>
     <button id="mobLangBtn" type="button">EN</button>
@@ -432,6 +432,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

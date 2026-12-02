@@ -6,10 +6,10 @@ const I18N = {
     nav_projects: "Proyectos",
     nav_skills: "Habilidades",
     nav_cv: "Descargar CV",
-    hero_badge: "Disponible · Remoto / Híbrido Colombia & Barcelona",
+    hero_badge: "Disponible · Remoto / Híbrido Bogotá & Sabana Norte",
     hero_headline: "Business Intelligence & Datos · Compras SAP MM/Ariba · Máster en Administración de Negocios Digitales",
-    cta_cv_co: "Descargar CV Colombia",
-    cta_cv_es: "Descargar CV España",
+    cta_cv: "Descargar CV (PDF)",
+    cta_cudi: "Ver CUDI",
     kpi_1: "Tiempo de reporting en Power BI (AMB Barcelona)",
     kpi_2: "Medidas DAX en modelos presupuestarios",
     kpi_3: "Tiempos de respuesta SOLPED en SAP MM (Softys)",
@@ -74,10 +74,10 @@ const I18N = {
     nav_projects: "Projects",
     nav_skills: "Skills",
     nav_cv: "Download CV",
-    hero_badge: "Open to Work · Remote / Hybrid Colombia & Barcelona",
+    hero_badge: "Open to Work · Remote / Hybrid Bogotá & Colombia",
     hero_headline: "Business Intelligence & Data · Procurement SAP MM/Ariba · Master in Digital Business Administration",
-    cta_cv_co: "Download CV (Colombia)",
-    cta_cv_es: "Download CV (Spain/EU)",
+    cta_cv: "Download CV (PDF)",
+    cta_cudi: "Live CUDI",
     kpi_1: "Faster Power BI executive reporting (AMB Barcelona)",
     kpi_2: "DAX measures built for budget & housing models",
     kpi_3: "Faster SAP MM purchase requisition handling (Softys)",
@@ -200,7 +200,73 @@ const PROJECTS = {
   }
 };
 
+const REGION_CONFIG = {
+  co: {
+    cvHref: "assets/CV_Sergio_Ospina_Rocha.pdf",
+    cvDownload: "CV_Alejandro_Ospina_Rocha.pdf",
+    portraitTag: "COLOMBIA",
+    es: {
+      location: "Cajicá / Bogotá, Colombia",
+      badge: "Disponible · Remoto / Híbrido Bogotá & Sabana Norte",
+      footerSub: "Disponible para roles remotos o híbridos en Bogotá y Sabana Norte."
+    },
+    en: {
+      location: "Cajicá / Bogotá, Colombia",
+      badge: "Open to Work · Remote / Hybrid Bogotá & Colombia",
+      footerSub: "Available for remote or hybrid roles in Bogotá, Sabana Norte, and across Colombia."
+    }
+  },
+  es: {
+    cvHref: "assets/CV_Sergio_Ospina_Rocha_Espana.pdf",
+    cvDownload: "CV_Alejandro_Ospina_Rocha_Espana.pdf",
+    portraitTag: "BARCELONA",
+    es: {
+      location: "Barcelona, España",
+      badge: "Disponible · Barcelona, Madrid o Teletrabajo",
+      footerSub: "Disponible para roles presenciales, híbridos o teletrabajo en Barcelona, Madrid y Europa."
+    },
+    en: {
+      location: "Barcelona, Spain",
+      badge: "Open to Work · Barcelona, Madrid or Remote EU",
+      footerSub: "Available for on-site, hybrid, or remote roles in Barcelona, Madrid, and Europe."
+    }
+  }
+};
+
+function detectRegion() {
+  try {
+    const param = new URLSearchParams(window.location.search).get("region");
+    if (param === "es" || param === "co") return param;
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (tz.startsWith("Europe/") || tz === "Atlantic/Canary" || tz === "Africa/Ceuta") {
+      return "es";
+    }
+  } catch (_) {}
+  return "co";
+}
+
 let currentLang = "es";
+let currentRegion = detectRegion();
+
+function applyRegion(region, lang) {
+  const cfg = REGION_CONFIG[region] || REGION_CONFIG.co;
+  const copy = cfg[lang] || cfg.es;
+  const locEl = document.getElementById("heroLocation");
+  if (locEl) locEl.textContent = copy.location;
+  const tagEl = document.getElementById("portraitRegion");
+  if (tagEl) tagEl.textContent = cfg.portraitTag;
+  const badgeEl = document.querySelector('[data-i18n="hero_badge"]');
+  if (badgeEl) badgeEl.textContent = copy.badge;
+  const footEl = document.querySelector('[data-i18n="footer_sub"]');
+  if (footEl) footEl.textContent = copy.footerSub;
+  ["navCvLink", "heroCvLink", "mobCvLink"].forEach(id => {
+    const link = document.getElementById(id);
+    if (link) {
+      link.setAttribute("href", cfg.cvHref);
+      link.setAttribute("download", cfg.cvDownload);
+    }
+  });
+}
 
 function applyLang(lang) {
   currentLang = lang;
@@ -209,6 +275,7 @@ function applyLang(lang) {
     const key = el.getAttribute("data-i18n");
     if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
   });
+  applyRegion(currentRegion, currentLang);
   const nextLabel = lang === "es" ? "EN" : "ES";
   document.getElementById("langToggle").textContent = nextLabel;
   document.getElementById("mobLangBtn").textContent = nextLabel;
@@ -294,12 +361,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   } catch (_) {}
 
+  applyRegion(currentRegion, currentLang);
   initLiquidGlassSpecular();
 
   document.getElementById("langToggle").addEventListener("click", () => applyLang(currentLang === "es" ? "en" : "es"));
   document.getElementById("mobLangBtn").addEventListener("click", () => applyLang(currentLang === "es" ? "en" : "es"));
   document.getElementById("themeToggle").addEventListener("click", toggleTheme);
-  document.getElementById("openCvModalBtn").addEventListener("click", openCvModal);
   document.getElementById("printBtn").addEventListener("click", () => window.print());
   document.getElementById("closeModalBtn").addEventListener("click", closeModal);
 
