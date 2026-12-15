@@ -43,6 +43,52 @@ function fmtMoneyM(kEur) {
   return kEur >= 1000 ? `€${(kEur / 1000).toFixed(2)}M` : `€${Math.round(kEur)}k`;
 }
 
+const IS_EN = document.documentElement.lang === "en";
+
+const L10N = IS_EN
+  ? {
+      ofBudgeted: v => `of ${v} budgeted`,
+      compliance: v => `Compliance ≤5 days: ${v}%`,
+      solpedsAnalyzed: v => `${v} SOLPEDs analyzed`,
+      days: v => `${v} days`,
+      budgetTooltip: (q, v) => `Budget ${q}: €${v}k`,
+      actualTooltip: (q, v) => `Actual ${q}: €${v}k`,
+      empty: "No records for the selected combination.",
+      locale: "en-US",
+      units: {
+        "Barcelona · Controlling": "Barcelona · Controlling",
+        "Colombia · SAP MM": "Colombia · SAP MM",
+        "Ecuador · SAP MM": "Ecuador · SAP MM"
+      },
+      cats: {
+        "Infraestructura": "Infrastructure & Works",
+        "Vivienda Pública": "Public Housing",
+        "Suministros Industriales": "Industrial Supplies",
+        "Logística": "Logistics & Supply Chain"
+      }
+    }
+  : {
+      ofBudgeted: v => `de ${v} presupuestados`,
+      compliance: v => `Cumplimiento ≤5 días: ${v}%`,
+      solpedsAnalyzed: v => `${v} SOLPED analizadas`,
+      days: v => `${v} días`,
+      budgetTooltip: (q, v) => `Presupuesto ${q}: €${v}k`,
+      actualTooltip: (q, v) => `Real ${q}: €${v}k`,
+      empty: "Sin registros para la combinación seleccionada.",
+      locale: "es-ES",
+      units: {
+        "Barcelona · Controlling": "Barcelona · Controlling",
+        "Colombia · SAP MM": "Colombia · SAP MM",
+        "Ecuador · SAP MM": "Ecuador · SAP MM"
+      },
+      cats: {
+        "Infraestructura": "Infraestructura",
+        "Vivienda Pública": "Vivienda Pública",
+        "Suministros Industriales": "Suministros Industriales",
+        "Logística": "Logística"
+      }
+    };
+
 function renderDashboard() {
   const rows = getFiltered();
   const totalBudget = rows.reduce((s, r) => s + r.budget, 0);
@@ -54,16 +100,16 @@ function renderDashboard() {
   const avgAriba = totalActual ? rows.reduce((s, r) => s + r.ariba * r.actual, 0) / totalActual : 0;
 
   document.getElementById("kpiActual").textContent = fmtMoneyM(totalActual);
-  document.getElementById("kpiBudgetSub").textContent = `de ${fmtMoneyM(totalBudget)} presupuestados`;
+  document.getElementById("kpiBudgetSub").textContent = L10N.ofBudgeted(fmtMoneyM(totalBudget));
   const execEl = document.getElementById("kpiExecDelta");
   execEl.textContent = `${execPct.toFixed(1)}%`;
   execEl.className = `delta-badge ${execPct <= 100 ? "delta-good" : "delta-warn"}`;
 
   document.getElementById("kpiSla").textContent = `${avgSla.toFixed(1)} d`;
-  document.getElementById("kpiSlaSub").textContent = `Cumplimiento ≤5 días: ${avgComp.toFixed(1)}%`;
+  document.getElementById("kpiSlaSub").textContent = L10N.compliance(avgComp.toFixed(1));
   document.getElementById("kpiAriba").textContent = avgAriba.toFixed(1);
-  document.getElementById("kpiOrdersSub").textContent = `${totalSolpeds.toLocaleString("es-ES")} SOLPED analizadas`;
-  document.getElementById("slaAfterLabel").textContent = `${avgSla.toFixed(1)} días`;
+  document.getElementById("kpiOrdersSub").textContent = L10N.solpedsAnalyzed(totalSolpeds.toLocaleString(L10N.locale));
+  document.getElementById("slaAfterLabel").textContent = L10N.days(avgSla.toFixed(1));
   document.getElementById("slaAfterBar").style.width = `${Math.min(100, (avgSla / 6) * 100).toFixed(0)}%`;
 
   // Quarterly chart
@@ -83,8 +129,8 @@ function renderDashboard() {
     return `
       <div class="q-col">
         <div class="q-bars">
-          <div class="bar-wrap"><span class="bar-val">${t.budget ? Math.round(t.budget) : ""}</span><div class="bar-fill bar-budget" style="height:${bH}px" title="Presupuesto ${t.q}: €${t.budget}k"></div></div>
-          <div class="bar-wrap"><span class="bar-val">${t.actual ? Math.round(t.actual) : ""}</span><div class="bar-fill bar-actual" style="height:${aH}px" title="Real ${t.q}: €${t.actual}k"></div></div>
+          <div class="bar-wrap"><span class="bar-val">${t.budget ? Math.round(t.budget) : ""}</span><div class="bar-fill bar-budget" style="height:${bH}px" title="${L10N.budgetTooltip(t.q, t.budget)}"></div></div>
+          <div class="bar-wrap"><span class="bar-val">${t.actual ? Math.round(t.actual) : ""}</span><div class="bar-fill bar-actual" style="height:${aH}px" title="${L10N.actualTooltip(t.q, t.actual)}"></div></div>
         </div>
         <span class="q-lbl">${t.q}</span>
       </div>`;
@@ -105,7 +151,7 @@ function renderDashboard() {
 
   const tbody = document.getElementById("detailBody");
   if (!map.size) {
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-muted)">Sin registros para la combinación seleccionada.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-muted)">${L10N.empty}</td></tr>`;
     return;
   }
   tbody.innerHTML = Array.from(map.values()).map(g => {
@@ -113,11 +159,11 @@ function renderDashboard() {
     const badgeCls = varPct <= 0 ? "delta-good" : "delta-warn";
     return `
       <tr>
-        <td><strong>${g.unitLabel}</strong></td>
-        <td>${g.cat}</td>
+        <td><strong>${L10N.units[g.unitLabel] || g.unitLabel}</strong></td>
+        <td>${L10N.cats[g.cat] || g.cat}</td>
         <td>${g.solpeds}</td>
-        <td>€${g.budget.toLocaleString("es-ES")}k</td>
-        <td>€${g.actual.toLocaleString("es-ES")}k</td>
+        <td>€${g.budget.toLocaleString(L10N.locale)}k</td>
+        <td>€${g.actual.toLocaleString(L10N.locale)}k</td>
         <td><span class="delta-badge ${badgeCls}">${varPct > 0 ? "+" : ""}${varPct.toFixed(1)}%</span></td>
         <td>${(g.slaSum / g.solpeds).toFixed(1)} d</td>
         <td>${(g.aribaSum / g.actual).toFixed(1)} / 100</td>

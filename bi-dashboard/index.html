@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Executive BI &amp; SAP Controlling Dashboard — Alejandro Ospina Rocha</title>
   <meta name="description" content="Tablero interactivo en vivo de Controlling Presupuestario y Compras SAP MM / Ariba SLP con Star Schema, SQL, DAX y Python ETL. Portafolio técnico de Alejandro Ospina Rocha.">
+  <link rel="canonical" href="https://alejandroospina.vercel.app/bi-dashboard/">
+  <link rel="alternate" hreflang="es" href="https://alejandroospina.vercel.app/bi-dashboard/">
+  <link rel="alternate" hreflang="en" href="https://alejandroospina.vercel.app/en/bi-dashboard/">
   <meta property="og:title" content="Tablero Interactivo BI &amp; Compras SAP — Alejandro Ospina Rocha">
   <meta property="og:description" content="Demo interactiva en vivo de Controlling Presupuestario y SAP MM / Ariba SLP con Star Schema, SQL, DAX y Python ETL.">
   <meta property="og:type" content="website">
@@ -121,6 +124,7 @@
         <span class="brand-name">← Volver al Portafolio</span>
       </a>
       <div class="nav-actions">
+        <a class="glass-control" href="../en/bi-dashboard/index.html" aria-label="Switch to English">EN</a>
         <a class="glass-control" href="https://github.com/Alejandro18000/Alejandro18000.github.io/tree/main/bi-dashboard/code" target="_blank" rel="noopener">GitHub Code ↗</a>
         <button id="themeToggle" class="glass-control icon-btn" type="button" aria-label="Cambiar tema">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -353,6 +357,6 @@ df[fact_cols].to_csv(out_dir / "Fact_Budget_Procurement.csv", index=False)</code
     <p class="disclaimer">Nota: Los valores mostrados corresponden a un dataset sintético anonimizado diseñado para demostrar arquitectura BI, SQL, DAX y Python ETL respetando la confidencialidad corporativa.</p>
   </main>
 
-  <script src="dashboard.js"></script>
+  <script src="dashboard.js?v=2"></script>
 </body>
 </html>
