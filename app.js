@@ -345,11 +345,19 @@ function openCvModal() {
   const html = `
     <p>${desc}</p>
     <div class="modal-actions">
-      <a class="btn-solid" href="${assetUrl("assets/CV_Sergio_Ospina_Rocha.pdf")}" download>CV Colombia (ATS)</a>
-      <a class="btn-glass liquid-glass" href="${assetUrl("assets/CV_Sergio_Ospina_Rocha_Espana.pdf")}" download>CV España / Europa</a>
+      <a class="btn-solid" href="${assetUrl("assets/CV_Sergio_Ospina_Rocha.pdf")}" data-cv-version="colombia_ats" download>CV Colombia (ATS)</a>
+      <a class="btn-glass liquid-glass" href="${assetUrl("assets/CV_Sergio_Ospina_Rocha_Espana.pdf")}" data-cv-version="espana_europa" download>CV España / Europa</a>
     </div>
   `;
   openModal(title, html);
+  trackEvent("cv_modal_open");
+  modalBackdrop.querySelectorAll("[data-cv-version]").forEach(link => {
+    link.addEventListener("click", () => {
+      const cvVersion = link.getAttribute("data-cv-version");
+      trackEvent("cv_download", { cta_placement: "cv_modal", cv_version: cvVersion });
+      trackEvent("generate_lead", { lead_type: "cv_download", cv_version: cvVersion, value: 10, currency: "USD" });
+    });
+  });
 }
 
 function initLiquidGlassSpecular() {
@@ -373,13 +381,11 @@ function initLiquidGlassSpecular() {
 window.dataLayer = window.dataLayer || [];
 function trackEvent(eventName, params = {}) {
   try {
-    const urlParams = new URLSearchParams(window.location.search);
+    const themeMode = document.documentElement.getAttribute("data-theme") || "light";
     const payload = {
-      region: currentRegion,
-      lang: currentLang,
-      utm_source: urlParams.get("utm_source") || "direct",
-      utm_medium: urlParams.get("utm_medium") || "none",
-      utm_campaign: urlParams.get("utm_campaign") || "portfolio_2026",
+      portfolio_region: currentRegion,
+      portfolio_lang: currentLang,
+      theme_mode: themeMode,
       ...params
     };
     window.dataLayer.push({ event: eventName, ...payload });
@@ -394,19 +400,73 @@ function trackEvent(eventName, params = {}) {
 
 function initSemTracking() {
   trackEvent("portfolio_view");
+  const defaultCvVersion = currentRegion === "es" ? "espana_europa" : "colombia_ats";
   ["navCvLink", "heroCvLink", "mobCvLink"].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("click", () => trackEvent("cv_download", { placement: id }));
+    if (el) {
+      el.addEventListener("click", () => {
+        trackEvent("cv_download", { cta_placement: id, cv_version: defaultCvVersion });
+        trackEvent("generate_lead", { lead_type: "cv_download", cv_version: defaultCvVersion, value: 10, currency: "USD" });
+      });
+    }
   });
   document.querySelectorAll('a[href*="wa.me"]').forEach(el => {
-    el.addEventListener("click", () => trackEvent("contact_whatsapp"));
+    el.addEventListener("click", () => {
+      trackEvent("contact_whatsapp", { cta_placement: el.id || "whatsapp_link" });
+      trackEvent("generate_lead", { lead_type: "whatsapp", value: 20, currency: "USD" });
+    });
   });
   document.querySelectorAll('a[href^="mailto:"]').forEach(el => {
-    el.addEventListener("click", () => trackEvent("contact_email"));
+    el.addEventListener("click", () => {
+      trackEvent("contact_email", { cta_placement: el.id || "email_link" });
+      trackEvent("generate_lead", { lead_type: "email", value: 15, currency: "USD" });
+    });
+  });
+  document.querySelectorAll('a[href*="linkedin.com"]').forEach(el => {
+    el.addEventListener("click", () => trackEvent("linkedin_click", { cta_placement: el.id || "linkedin_link" }));
+  });
+  document.querySelectorAll('a[href*="bi-dashboard"]').forEach(el => {
+    el.addEventListener("click", () => trackEvent("bi_dashboard_open", { cta_placement: el.id || "bi_dashboard_link" }));
   });
   document.querySelectorAll('a[href*="cudi-bienestar-animal"]').forEach(el => {
-    el.addEventListener("click", () => trackEvent("cudi_live_click"));
+    try {
+      const u = new URL(el.href);
+      if (!u.searchParams.has("utm_source")) {
+        u.searchParams.set("utm_source", "portfolio");
+        u.searchParams.set("utm_medium", "referral");
+        u.searchParams.set("utm_campaign", "cudi_showcase");
+        el.href = u.toString();
+      }
+    } catch (_) {}
+    el.addEventListener("click", () => trackEvent("cudi_live_click", { cta_placement: el.id || "cudi_link" }));
   });
+
+  if ("IntersectionObserver" in window) {
+    const seenSections = new Set();
+    const secObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.target.id && !seenSections.has(entry.target.id)) {
+          seenSections.add(entry.target.id);
+          trackEvent("portfolio_section_view", { section_name: entry.target.id });
+          secObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll("section[id]").forEach(sec => secObserver.observe(sec));
+  }
+
+  const firedMilestones = new Set();
+  window.addEventListener("scroll", () => {
+    const doc = document.documentElement;
+    const maxScroll = (doc.scrollHeight - window.innerHeight) || 1;
+    const pct = Math.round((window.scrollY / maxScroll) * 100);
+    [50, 90].forEach(m => {
+      if (pct >= m && !firedMilestones.has(m)) {
+        firedMilestones.add(m);
+        trackEvent("scroll_milestone", { scroll_depth: m });
+      }
+    });
+  }, { passive: true });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
